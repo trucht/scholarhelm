@@ -14,10 +14,11 @@ const profile = {
 async function run(browser,width){
   const mobile = width < 600
   const page = await browser.newPage({
-    viewport:{width,height:1500}, locale:'vi-VN', colorScheme:'dark', serviceWorkers:'block'
+    viewport:{width,height:1800}, locale:'vi-VN', colorScheme:'dark', offline:true
   })
   const errors = []
   page.on('pageerror',error=>errors.push(error.message))
+  // An offline context also covers the sandboxed slide frame without injecting a service worker shim.
   await page.route('**/*',route=>{
     if(route.request().url()===url)return route.fulfill({contentType:'text/html; charset=utf-8',body:html})
     errors.push('Unexpected request')
