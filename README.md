@@ -84,9 +84,16 @@ You’ll hear about verified new matches or important changes to deadlines, elig
 
 Ask in the same chat, “Can you turn what we discussed into a visual summary?” If your assistant can create files, it can use your answers to make a private HTML report with your permission. Open it offline whenever you like. You can also keep the whole plan in chat.
 
-Here’s a slide from Minh’s optional HTML report.
+Minh has two scholarships to explore. Neither has been awarded yet.
 
-![Minh’s report lists AIT and NDHU and suggests asking both schools about a project with a local retailer.](docs/images/shortlist.png)
+| Scholarship | Published funding | What the figure means |
+| --- | --- | --- |
+| [King’s Scholarship at AIT](https://ait.ac.th/financial/royal-thai-government-scholarships/) | About THB 1.1 million over 22 months | Total value including tuition, campus housing and living support |
+| [TaiwanICDF at NDHU](https://www.icdf.org.tw/wSite/ct?ctNode=31280&mp=2&xItem=5166) | NT$18,000 per month | Living allowance alone. Eligible tuition, fees, housing, insurance and airfare are covered separately. |
+
+Here’s how the two awards appear in Minh’s optional HTML report.
+
+![The King’s Scholarship covers a 22-month package at AIT. TaiwanICDF lists a monthly allowance at NDHU.](docs/images/awards.png)
 
 [Get the skill or plugin ZIP](INSTALL.md#get-the-files) · [Install the skill folder](INSTALL.md#agent-skills)
 
