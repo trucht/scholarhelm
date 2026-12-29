@@ -1,100 +1,102 @@
 # <img src="skills/scholarhelm/assets/icon.svg" alt="" width="32" height="32"> ScholarHelm
 
-**Find scholarships, schools and programmes that fit you.**
+**Find scholarships, schools and fields of study that fit you.**
 
-You can start with “I want to study abroad, but I don’t know where.” Tell ScholarHelm what you enjoy, what you’ve studied or something you’ve worked on. It helps you build a shortlist, see what’s strong in your application and plan what to do next.
+ScholarHelm is an open-source guide you can use in your AI chat. Tell it what you’ve studied, what you enjoy or what you hope to do after graduation. It helps you build a shortlist, spot gaps in your application and decide what to do this week.
 
-Ask in your own language. You don’t need a CV, a transcript or any coding experience.
-
-[Try it in your chat](#try-it-in-your-chat) · [See the worksheet](#try-the-offline-worksheet) · [Install the skill](INSTALL.md) · [Give feedback](https://github.com/trucht/scholarhelm/issues/new/choose)
+[Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [See a full example](examples/minh.md)
 
 ## Try it in your chat
 
-1. Open [ScholarHelm.txt](ScholarHelm.txt) and copy the text.
-2. Paste it into your usual AI chat, or attach the file if your app allows it.
-3. Ask your own question or try this one.
+1. Open [ScholarHelm.txt](ScholarHelm.txt) and copy the whole guide.
+2. Paste it into your AI chat. Add a question like this one and press send.
 
-> I’m a Vietnamese computer science student. I’ve been helping a grocery store predict how much stock to order. I want a fully funded master’s in Asia, but I haven’t picked a university yet. Where should I start?
+> I’m from Vietnam and I want a fully funded master’s in Asia. I study computer science and I’m helping a grocery store predict how much stock to order. I haven’t picked a school yet. Where should I start?
 
-Already have a scholarship in mind? Share its name to find out which schools and programmes it covers and how they fit your background.
+Use any language your assistant understands. You can start without a CV or transcript. If you already have one scholarship in mind, share its name and ask which degrees it covers.
 
-For current details, your AI needs web access or the official notice. Check the requirements with both the school and the scholarship provider before you apply.
+For current dates and requirements, use an assistant with web access or share the official notice.
 
-## Meet Minh
+## How Minh went from three schools to two
 
-Minh wants to help small shops decide what to order each week. That one detail helps narrow down what to study and where to apply.
+Minh asked the question above. The grocery project gave us a clue about what to study. Minh wanted to help shop owners decide what to order, so we started with **applied data science**.
 
-[![Minh compares applied data science at AIT, AI at National Dong Hwa University and computer science at KAUST, then gets a plan for the next two months.](docs/images/minh.jpg)](examples/minh.md)
+| School | Programme and funding to check | What Minh needs to find out |
+| --- | --- | --- |
+| AIT, Thailand | Data Science and AI · King’s Scholarship | Can I apply before I graduate? |
+| National Dong Hwa University, Taiwan | Applied AI · TaiwanICDF | When do I need to submit each of the two applications? |
+| KAUST, Saudi Arabia | Computer Science · KAUST Fellowship | Who could be my third referee? |
 
-[Read the full conversation, dates and sources](examples/minh.md). Minh is fictional. The programmes are real and the details were checked on 29 December 2026.
-
-## Where does it look?
-
-[ScholarHelm Radar](radar/README.md) checks selected public pages every six hours and flags changes for review. The assistant checks universities and scholarship providers. It also follows clues from your background.
-
-- **Your projects.** Minh’s work with a grocery store leads to retail, logistics, research groups and companies that fund students in those fields.
-- **Your citizenship.** A Vietnamese applicant can look into awards for Vietnamese students, agreements between countries and local nomination deadlines. Where you live can open up other options.
-- **Your school.** A department may have partner universities, alumni funds or a professor looking for a research assistant.
-
-You’ll see what’s been checked and which leads still need work. Internships and short courses are listed separately from funding for a degree.
-
-## Try the offline worksheet
-
-Prefer filling in a few fields? [Download the HTML worksheet](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/index.html) and open it in your browser. No setup needed.
-
-Here’s Minh’s search in the Vietnamese worksheet. Choose **Tạo yêu cầu tư vấn** to turn your answers into a question. Read it over, then paste it into your AI chat. The worksheet works offline and only you decide what to share.
-
-[![ScholarHelm’s Vietnamese worksheet with Minh’s goal of a fully funded data science master’s in Asia and the option to search more deeply.](docs/images/worksheet.png)](docs/images/worksheet.png)
-
-You can also compare deadlines, make a six-slide summary or use **Góp ý** to draft feedback. [See the English guide to each tab](INSTALL.md#offline-worksheet).
-
-## Didn’t get what you needed?
-
-Say what felt off in the same chat. A few words are enough.
+Then Minh said something that changed the shortlist.
 
 > Still too academic. I want to build something a shop can use.
 
-ScholarHelm keeps Minh’s goal of a fully funded master’s in Asia, moves the two hands-on options to the top and suggests a way to test the project in a shop. You can also say “look beyond the usual scholarships”, “check that deadline again” or “just give me the next step”.
+We kept AIT and National Dong Hwa on the list and set KAUST aside for now. Minh could ask both schools about working with a local shop.
 
-## What else can I ask?
+**This week’s task** was to pick one product and compare two ways to order it. Would Minh’s forecast beat simply ordering the same amount as last week? That gives Minh something concrete to discuss in an interview.
 
-- “I like both design and computer science. Which programmes should I look into?”
-- “What costs will I have in my second year?”
-- “Which project should I put first on my CV?”
-- “Can we practise one interview question at a time?”
-- “I didn’t get the scholarship. What can I learn from this feedback?”
+[Read Minh’s conversation, application calendar and official sources →](examples/minh.md)
 
-## Want the full skill?
+Minh is fictional. The example uses real programmes checked on 29 December 2026. Confirm the current requirements with the school and scholarship provider before applying.
 
-The text guide works one chat at a time. The full skill adds guides, templates and tools. Which tools you can use depends on your app.
+<details>
+<summary>See the first reply Minh got</summary>
 
-- [Claude and ChatGPT](INSTALL.md#get-the-files) · Choose the right ZIP for your app.
-- [Codex, Claude Code, Gemini CLI, Copilot and Cursor](INSTALL.md#agent-skills) · Install the skill folder.
-- [Offline worksheet](INSTALL.md#offline-worksheet) · Compare dates and make slides on your computer.
+[![Sample reply comparing three programmes, a gap in Minh’s project and a two-month plan.](docs/images/minh.jpg)](examples/minh.md)
+
+</details>
+
+## Where else could I look?
+
+A useful search can start with a detail you might leave off a form.
+
+- **Your citizenship.** Minh’s search included a scholarship for Vietnamese students in Singapore. Its return-to-work requirement could affect Minh’s plans.
+- **Your project.** Retail forecasting led to companies, labs and industry partnerships. A company that funded a student last year is worth checking again. A new award still needs confirmation.
+- **Your school.** Ask about partner universities and department nominations. Your school may need your documents weeks before the scholarship deadline.
+
+ScholarHelm keeps internships and short courses separate from degree funding. Ask what’s been checked, what’s still uncertain and where to look next.
+
+## Once you have a shortlist
+
+| When you’re thinking… | Try asking… |
+| --- | --- |
+| Am I a good fit? | “Which courses on my transcript meet the prerequisites? What’s missing?” |
+| Can I afford it? | “Does the award cover housing and living costs for the whole degree?” |
+| What comes first? | “Put the nomination, school and scholarship deadlines on one timeline.” |
+| How do I make my case? | “Review my CV and tell me which claim needs stronger evidence.” |
+| I have an interview. | “Ask me one question at a time about my project.” |
+| I got a rejection. | “What does this feedback actually tell me? What can I improve?” |
+
+You can ask for a fresh search in the same chat. Try “Keep my budget and country choices, but look for company funding too.”
 
 ## Get private alerts
 
-After your first search, ScholarHelm can ask whether you want updates. Check the filters and say **yes**. On supported apps, your assistant sets up daily checks around 8 a.m. in your time zone. Each person uses their own account.
+After your first search, review the filters and say **yes** if you want updates. On apps that support private scheduled web searches and notifications, your assistant can set up daily checks around 8 a.m. local time. You can say **“Stop ScholarHelm alerts”** to pause.
 
-You’ll hear about new matches or important changes to deadlines, eligibility and funding. Say **“Stop ScholarHelm alerts”** to pause. [How alerts work](radar/review.md#one-time-opt-in)
+You’ll hear about verified new matches or important changes to deadlines, eligibility or funding. [How alerts work](radar/review.md#one-time-opt-in)
 
-ScholarHelm can’t predict your chances. The offline worksheet helps you write a request. Your AI app needs private scheduled web searches and notifications to deliver it.
+[ScholarHelm Radar](radar/README.md) separately checks a small set of public pages every six hours. It flags changes for review. It has no access to your profile.
 
-## Help someone else
+## Other ways to start
 
-[Choose a feedback form](https://github.com/trucht/scholarhelm/issues/new/choose). You can write in English or Vietnamese.
+**Use the full skill** if you want reusable instructions, templates and tools. [Choose a ZIP for your app](INSTALL.md#get-the-files) or [install the skill folder](INSTALL.md#agent-skills).
 
-- [**Quick feedback**](https://github.com/trucht/scholarhelm/issues/new?template=04-feedback.yml) — one sentence about what you had to ask again and whether the next reply helped.
-- **Scholarship update** — share the official link and what changed.
-- **Bug or incorrect advice** — share a made-up example. If you had to ask twice, tell us what the first answer missed and whether the next one helped.
-- **Idea or translation** — tell us what would make things easier.
+**Prefer a form?** [Download the Vietnamese worksheet](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/index.html) and open it in your browser. Choose **Tạo yêu cầu tư vấn** to turn your answers into a question. Review it, then paste it into your AI chat.
 
-We turn recurring problems into [fictional tests](eval/feedback.json). For example, a broader search should find company funding while still respecting someone who only wants one award. [See how we check a fix](CONTRIBUTING.md#check-a-fix).
+[![The offline worksheet filled in with Minh’s goal, field, project and funding needs.](docs/images/worksheet.png)](docs/images/worksheet.png)
 
-Keep private documents out of public posts and remove personal details before sharing examples. [Privacy tips](SECURITY.md)
+The worksheet runs on your computer. You can compare dates and save a six-slide HTML summary. It doesn’t send your answers, search the web or schedule alerts. [English guide to the tabs](INSTALL.md#offline-worksheet)
+
+## Help improve ScholarHelm
+
+What did you have to ask twice? Tell us what the first answer missed and whether the next one helped. One sentence in English or Vietnamese is enough.
+
+[Quick feedback](https://github.com/trucht/scholarhelm/issues/new?template=04-feedback.yml) · [Scholarship update](https://github.com/trucht/scholarhelm/issues/new?template=01-scholarship.yml) · [Bug or incorrect advice](https://github.com/trucht/scholarhelm/issues/new?template=02-bug.yml) · [Idea or translation](https://github.com/trucht/scholarhelm/issues/new?template=03-idea.yml)
+
+GitHub issues are public. Use made-up examples and leave out private documents. [See how feedback becomes a test](CONTRIBUTING.md#check-a-fix) · [What the tests tell us](eval/pilot.md)
 
 ---
 
 Made with 💚 by [Truc Huynh](https://github.com/trucht)
 
-[Contribute](CONTRIBUTING.md) · [Read the skill](skills/scholarhelm/SKILL.md) · [Tests](tests/) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Contribute](CONTRIBUTING.md) · [Read the skill](skills/scholarhelm/SKILL.md) · [Privacy](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
