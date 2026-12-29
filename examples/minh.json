@@ -1,11 +1,20 @@
 {
   "lang": "en",
-  "ui": {"title": "Minh · Sample plan · 2027"},
-  "labels": ["What I want to study", "My grocery store project", "Two schools to explore", "What would I need to pay?", "Before I apply", "One product, two forecasts"],
+  "ui": {
+    "title": "Minh · Sample plan · 2027"
+  },
+  "labels": [
+    "What I want to study",
+    "My grocery store project",
+    "Two scholarships to explore",
+    "What does each award cover?",
+    "Before I apply",
+    "One product, two forecasts"
+  ],
   "goal": "I want a fully funded master’s in Asia. Applied data science would help me turn weekly sales into a useful answer for a shop owner. How much should we order?",
   "strength": "I’ve built a model to predict weekly demand. My next step is to show when it works better than simply repeating last week’s order.",
-  "options": "Thailand · AIT — Data Science and AI\nTaiwan · NDHU — Applied AI\n\nAsk both schools if I can work with a local retailer.",
-  "cost": "Check the King’s Scholarship at AIT and TaiwanICDF at NDHU. Confirm housing, living costs and the first payment date before counting on either award.",
+  "options": "King’s Scholarship · AIT, Thailand · Data Science and AI\n≈ THB 1.1 million total over 22 months\n\nTaiwanICDF · NDHU, Taiwan · Applied AI\nNT$18,000 per month for living expenses",
+  "cost": "AIT includes tuition, campus housing and living support in the total. Check flights and insurance.\n\nTaiwanICDF also covers eligible tuition, fees, housing, insurance and airfare. Confirm the terms in your offer.",
   "gaps": "Ask AIT if I can apply before graduation. Check which deadline applies. For NDHU, check the university and TaiwanICDF applications separately.",
   "action": "This week, compare my forecast with last week’s sales. Test both on unseen weeks, including a holiday. Bring one chart to my interview and explain where I was wrong."
 }
