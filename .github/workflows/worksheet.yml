@@ -4,11 +4,17 @@ on:
     paths:
       - docs/index.html
       - tests/worksheet.cjs
+      - tests/demo.cjs
+      - examples/minh.html
+      - examples/minh.json
       - .github/workflows/worksheet.yml
   pull_request:
     paths:
       - docs/index.html
       - tests/worksheet.cjs
+      - tests/demo.cjs
+      - examples/minh.html
+      - examples/minh.json
       - .github/workflows/worksheet.yml
   workflow_dispatch:
 
@@ -34,5 +40,16 @@ jobs:
             output/preview/worksheet.png
             output/preview/feedback.png
             output/preview/mobile.png
+          retention-days: 7
+          if-no-files-found: error
+      - name: Verify the fictional slides and capture the demo
+        run: |
+          python3 skills/scholarhelm/scripts/make_slides.py examples/minh.json "$RUNNER_TEMP/minh.html"
+          cmp examples/minh.html "$RUNNER_TEMP/minh.html"
+          NODE_PATH="$RUNNER_TEMP/node_modules" node tests/demo.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minh-demo
+          path: output/demo/
           retention-days: 7
           if-no-files-found: error
