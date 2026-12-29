@@ -12,10 +12,19 @@ Select the image to see how Minh narrowed three schools down to two, or [read th
 
 ## Try it in your chat
 
-1. Open [ScholarHelm.txt](ScholarHelm.txt) and copy the whole guide.
-2. Paste it into your AI chat. Add a question like this one and press send.
+If you’ve installed ScholarHelm, start talking to it. Otherwise, paste [the short guide](ScholarHelm.txt) into your AI chat first.
 
-> I’m from Vietnam and I want a fully funded master’s in Asia. I study computer science and I’m helping a grocery store predict how much stock to order. I haven’t picked a school yet. Where should I start?
+> **Minh** — I want a fully funded master’s in Asia. I haven’t picked a school yet.
+>
+> **ScholarHelm** — Let’s start with what you enjoy doing. Is there a project you’d like to keep working on during your master’s?
+>
+> **Minh** — I study computer science in Vietnam. I’m helping a grocery store predict how much stock to order.
+>
+> **ScholarHelm** — I’d start with applied data science and look for programmes where you can work with a retailer. Which country are you a citizen of? That will help me check which scholarships you can apply for.
+>
+> **Minh** — Vietnam.
+
+This sample shows how the conversation can unfold. Share what you know in your own words. ScholarHelm asks for missing details as they become useful.
 
 Use any language your assistant understands. You can start without a CV or transcript. If you already have one scholarship in mind, share its name and ask which degrees it covers.
 
@@ -23,7 +32,7 @@ For current dates and requirements, use an assistant with web access or share th
 
 ## How Minh went from three schools to two
 
-Minh asked the question above. The grocery project gave us a clue about what to study. Minh wanted to help shop owners decide what to order, so we started with **applied data science**.
+The grocery project gave us a clue about what to study. Minh wanted to help shop owners decide what to order, so we started with **applied data science**.
 
 | School | Programme and funding to check | What Minh needs to find out |
 | --- | --- | --- |
@@ -94,11 +103,7 @@ You’ll hear about verified new matches or important changes to deadlines, elig
 
 **Use the full skill** if you want reusable instructions, templates and tools. [Choose a ZIP for your app](INSTALL.md#get-the-files) or [install the skill folder](INSTALL.md#agent-skills).
 
-**Prefer a form?** [Download the English worksheet](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/english.html) and open it in your browser. Fill in what you know and select **Create my prompt**. Review the text, then paste it into your AI chat.
-
-[![The offline worksheet filled in with Minh’s goal, field, project and funding needs.](docs/images/worksheet.png)](docs/images/worksheet.png)
-
-The worksheet runs on your computer. You can compare dates and save a six-slide HTML summary. It doesn’t send your answers, search the web or schedule alerts. [Guide to the tabs](INSTALL.md#offline-worksheet) · [Vietnamese worksheet](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/index.html)
+For an optional offline copy of your plan, you can [compare deadlines and save six HTML slides](INSTALL.md#offline-worksheet).
 
 ## Help improve ScholarHelm
 

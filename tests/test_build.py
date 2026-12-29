@@ -57,6 +57,15 @@ class Release(unittest.TestCase):
             text=(root/name).read_text()
             self.assertNotRegex(text,r'libfile_|Automation_[0-9a-f]{12}|/home/[^/]+/|/workspace/|[\w.-]+@[\w.-]+\.[a-z]{2,}')
 
+    def test_chat_first(self):
+        for path in (root/'ScholarHelm.txt',build.SKILL/'SKILL.md'):
+            guide=path.read_text(encoding='utf8')
+            self.assertIn('Ask directly in chat, one question at a time',guide)
+            self.assertIn('Never require a form',guide)
+        readme=(root/'README.md').read_text(encoding='utf8')
+        self.assertNotIn('docs/images/worksheet.png',readme)
+        self.assertNotIn('Create my prompt',readme)
+
     def test_plain_chat_download(self):
         page=build.build().decode('utf8')
         url=re.search(r'download="ScholarHelm.txt" href="data:text/plain;charset=utf-8;base64,([^"]+)"',page)

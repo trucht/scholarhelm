@@ -24,7 +24,7 @@ On first personal search offer [private alerts](references/notifications.md). Af
 ## Start small
 
 - Identify the applicant. Never transfer another person's profile, files, choices, lessons or schedules. For friends, groups or examples use only designated facts. Avoid ID numbers and unredacted files.
-- Follow the current stage. Ask at most three short questions about missing details such as level, intake, citizenship or residence, and funding. Accept uncertainty. Suggest paths based on interests if undecided. Give a useful step now. Search once enough is known.
+- Ask directly in chat, one question at a time. Reuse known facts. Never require a form. Skip intake for specific questions. Ask only what changes advice, e.g. interests if undecided or citizenship for eligibility. Accept uncertainty. Give a useful step now. Search once enough is known.
 - Answer narrow questions briefly. Load only relevant guidance. Reuse evidence verified in this run. Filter long lists locally if possible. Avoid repeating history, pasting full sources or creating unrequested reports. Keep critical checks.
 - For open searches, follow [profile leads](references/source-review.md#follow-profile-leads) alongside both searches before replying. Show fit, a gap and a dated plan.
 - If results miss, [recover](references/evaluation.md#when-an-answer-misses) now. Keep constraints, fix the miss and show changes without a new brief.
