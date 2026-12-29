@@ -12,3 +12,5 @@ The scheduled job checks the [source index](../skills/scholarhelm/references/sou
 The artifact includes report.json with check times and new links, candidates.json with unverified links on approved hosts, and state.json with fingerprints and links. No applicant profiles are needed. Review the issuing authority, intake, award duration, costs and eligibility before recommending a lead. Add approved public URLs through a reviewed change to sources.json. Never submit private or signed URLs.
 
 Run locally with `python3 -B tools/radar.py` from the repository root. Keep output/radar/state.json between runs. The job does not contact applicants, create pull requests or change the skill.
+
+[Set up AI review, draft source proposals and private alerts](review.md).
