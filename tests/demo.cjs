@@ -6,7 +6,7 @@ const dir = 'output/demo/'
 async function run(browser) {
   fs.mkdirSync(dir,{recursive:true})
   const page = await browser.newPage({viewport:{width:1280,height:800},offline:true})
-  const files = {'/':'docs/index.html','/slides':'examples/minh.html'}
+  const files = {'/':'docs/english.html','/slides':'examples/minh.html'}
   await page.route('**/*',route=>{
     const url = new URL(route.request().url())
     if(url.origin !== 'https://scholarhelm.test' || !files[url.pathname]) return route.abort()
@@ -28,6 +28,26 @@ async function run(browser) {
     await shot(seconds-.8)
   }
   await page.goto('https://scholarhelm.test/')
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  assert.equal(await page.locator('html').getAttribute('lang'),'en')
+  await page.selectOption('#area','study')
+  for(const [id,value] of Object.entries({level:'Master’s · 2027',subject:'Data science',experience:'Retail demand forecasting',home:'Vietnam',residence:'Vietnam',support:'Full funding',limits:'English-taught, no school chosen yet'})) await page.fill('#'+id,value)
+  await page.click('h1:visible')
+  await page.screenshot({path:dir+'worksheet.png',fullPage:true})
+  await page.click('#ask')
+  assert.match(await page.inputValue('#prompt'),/Retail demand forecasting/)
+  await page.click('[data-tab="prepare"]')
+  await page.fill('#admit','2027-02-10')
+  await page.click('#dates')
+  assert.match(await page.innerText('#first'),/Admission/)
+  for(const tab of ['slides','quality','feedback','discover']){
+    await page.click('[data-tab="'+tab+'"]')
+    assert(await page.locator('#'+tab).isVisible())
+    assert(!/[ạ-ỹĐđƯưƠơ]/u.test(await page.innerText('body')))
+  }
+  assert.deepEqual(errors,[])
+  await page.evaluate(()=>scrollTo(0,0))
   await page.hover('#example > summary')
   await shot(2)
   await page.click('#example > summary')

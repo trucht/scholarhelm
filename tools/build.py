@@ -63,7 +63,9 @@ def package(*, standalone=False):
     return dest.getvalue()
 
 
-def build():
+ENGLISH=ROOT/'docs/english.html'
+
+def build(lang='vi'):
     cases=json.loads((ROOT/'eval/cases.json').read_text(encoding='utf8'))
     feedback=json.loads((ROOT/'eval/feedback.json').read_text(encoding='utf8'))
     diagram=(SKILL/'assets/decision.html').read_text(encoding='utf8')
@@ -71,7 +73,7 @@ def build():
     sys.path.insert(0,str(SKILL/'scripts'))
     import workspace
     blank=BytesIO()
-    workspace.blank_zip(blank, lang='vi')
+    workspace.blank_zip(blank, lang=lang)
     from check_contrast import check_profile, styles
     check_profile((SKILL/'assets/profile.html').read_text(encoding='utf8'))
     styles(diagram)
@@ -97,6 +99,13 @@ def build():
     }
     page=(ROOT/'web/template.html').read_text(encoding='utf8')
     js=(ROOT/'web/app.js').read_text(encoding='utf8')
+    if lang=='en':
+        head=page.split('<body>')[0].replace('lang="vi"', 'lang="en"').replace('Hành trình học bổng','Scholarship worksheet')
+        page=head+'<body>\n'+(ROOT/'web/english.html').read_text(encoding='utf8')
+        values['RENDER']=js[js.index('function escapeText'):js.index('function rate(')].replace(
+            'HỒ SƠ HỌC BỔNG','SCHOLARSHIP PLAN').replace('Chưa có dữ liệu','To be confirmed').replace(
+            "lang:'vi',title:'Hồ sơ học bổng',sections,prev:'Trước',next:'Sau',print:'In / PDF'",
+            "lang:'en',title:'Scholarship plan',sections,prev:'Previous',next:'Next',print:'Print / PDF'")
     page=page.replace('%%SCRIPT%%',js)
     ready=re.sub(r'%%([A-Z]+)%%',lambda m:values[m[1]],page)
     styles(ready)
@@ -105,7 +114,7 @@ def build():
 
 def artifacts(directory, page):
     directory.mkdir(exist_ok=False, parents=True)
-    files={'ScholarHelm-plugin.zip':package(), 'ScholarHelm.html':page,
+    files={'ScholarHelm-plugin.zip':package(), 'ScholarHelm.html':build('en'), 'ScholarHelm-vi.html':page,
            'ScholarHelm-skill.zip':package(standalone=True),
            'ScholarHelm.txt':(ROOT/'ScholarHelm.txt').read_bytes()}
     hashes=[]
@@ -123,6 +132,8 @@ if __name__=='__main__':
     args=p.parse_args()
     expected=build()
     if args.check or args.artifacts:
+        if not ENGLISH.exists() or ENGLISH.read_bytes()!=build('en'):
+            raise SystemExit('Rebuild the English worksheet')
         if not OUTPUT.is_file() or OUTPUT.read_bytes()!=expected:
             raise SystemExit('Offline file is out of date. Run python3 tools/build.py')
         print('Offline page and package match their sources.')
@@ -131,4 +142,5 @@ if __name__=='__main__':
     else:
         OUTPUT.parent.mkdir(exist_ok=True)
         OUTPUT.write_bytes(expected)
+        ENGLISH.write_bytes(build('en'))
         print('Built docs/index.html')

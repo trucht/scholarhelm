@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - docs/index.html
+      - docs/english.html
       - tests/worksheet.cjs
       - tests/demo.cjs
       - examples/minh.html
@@ -11,6 +12,7 @@ on:
   pull_request:
     paths:
       - docs/index.html
+      - docs/english.html
       - tests/worksheet.cjs
       - tests/demo.cjs
       - examples/minh.html

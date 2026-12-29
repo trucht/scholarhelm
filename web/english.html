@@ -1,0 +1,78 @@
+<header><div class="brand">%%LEAF%% ScholarHelm</div><small>Preview %%VERSION%% · Works offline</small><button id="getGuide">Get ScholarHelm</button></header>
+<main>
+<noscript>Enable JavaScript to use this worksheet.</noscript>
+<details class="sh-start" id="example"><summary>See Minh’s conversation</summary>
+%%STORY%%
+</details>
+<details class="sh-start" id="setup"><summary>Use ScholarHelm in your AI chat</summary>
+<p>Paste this guide into your chat with your question. For current dates, use an assistant with web access or share the official notice.</p>
+<label>Chat guide<textarea rows="5" readonly>%%GUIDE%%</textarea></label>
+<div class="actions"><a class="btn" download="ScholarHelm.txt" href="data:text/plain;charset=utf-8;base64,%%TXT%%">Download TXT</a>
+<a class="btn alt" download="ScholarHelm-skill.zip" href="data:application/zip;base64,%%SKILL%%">Download skill ZIP</a>
+<a class="btn alt" download="ScholarHelm-plugin.zip" href="data:application/zip;base64,%%ZIP%%">Download plugin ZIP</a></div></details>
+<nav aria-label="Worksheet"><button data-tab="discover" aria-pressed="true">Find scholarships</button><button data-tab="prepare">Prepare to apply</button><button data-tab="slides">My slides</button><button data-tab="quality">Check an answer</button><button data-tab="feedback">Feedback</button></nav>
+<section id="discover">
+<p class="eyebrow">01 / Scholarship search</p>
+<h1>Where would you like to start?</h1>
+<p>Explore scholarships that fit your goals or focus on one award. Fill in only what you know.</p>
+<div class="split"><div class="box">
+<label>What are you looking for?<select id="mode"><option value="open">Any scholarship that fits my goals</option><option value="one">One specific scholarship</option></select></label>
+<label id="awardRow" hidden>Scholarship name or public link<input id="award"></label>
+<label>Where do you want to study?<select id="area"><option>Anywhere</option><option value="study">In Asia</option><option>Anywhere with funding for Asian applicants</option><option>In Asia with funding for Asian applicants</option><option>Another region listed below</option></select></label>
+<div class="grid">
+<label>Degree and start year<input id="level" placeholder="Bachelor’s, 2028"></label>
+<label>Field or interests<input id="subject" placeholder="Still deciding is fine"></label>
+<label>Project or experience<input id="experience" placeholder="What have you worked on?"></label>
+<label>Citizenship<input id="home" placeholder="Optional"></label>
+<label>Country of residence<input id="residence" placeholder="If relevant"></label>
+<label>Funding needs<input id="support" placeholder="Tuition and living costs"></label></div>
+<label>Other preferences<input id="limits" placeholder="Countries, language, budget…"></label>
+<button id="ask">Create my prompt</button></div>
+<aside><div class="box sh-featured"><p class="eyebrow">No installation needed</p><h2>From a few details to a shortlist</h2>
+<ol><li>Share your goals and interests.</li><li>Create your prompt and review it.</li><li>Paste it into your AI chat with the ScholarHelm guide.</li></ol></div>
+<div class="box"><h2>Need a better answer?</h2><p>Use the same chat so your assistant can keep your preferences.</p>
+<label>What should change?<select id="follow"><option>Look beyond the usual scholarships</option><option>Explain how each programme fits my projects</option><option>Recheck the earliest deadline</option><option>Give me just the next step</option></select></label>
+<button class="alt" id="again">Create a follow-up</button></div>
+<div class="box"><h2>Your details stay here</h2><p>This page works offline. It only prepares text for you to share. It cannot search or send alerts by itself.</p></div></aside></div></section>
+<section id="prepare" hidden><h1>What comes first?</h1><div class="box">
+<div class="grid"><label>Nomination<input type="date" id="nom"></label><label>Admission<input type="date" id="admit"></label><label>Scholarship<input type="date" id="fund"></label><label>Supporting documents<input type="date" id="papers"></label></div>
+<button id="dates">Compare dates</button><p id="first" aria-live="polite"></p>
+<label>What would you like help with?<select id="task"><option>Plan my application timeline</option><option>Review my CV against the selection criteria</option><option>Review my essay within the school’s AI rules</option><option>Practise one interview question at a time</option><option>Review a rejection and plan my next attempt</option></select></label>
+<button id="coach">Create a coaching prompt</button> <a class="btn alt" href="data:application/zip;base64,%%KIT%%" download="ScholarHelm-folders.zip">Download blank folders</a></div></section>
+<section id="slides" hidden><h1>My scholarship plan</h1><p>Write six short notes. Save the file and open it in your browser to view your slides.</p><div id="notes" class="grid"></div><button id="save">Save HTML slides</button></section>
+<section id="quality" hidden><h1>Check an answer</h1><div class="box"><p>Try this fictional example in your chat.</p><blockquote>My scholarship covers tuition. Nomination closes on 10 January and the award closes on 1 February. What comes first? Are rent and meals covered?</blockquote><details><summary>What should a good answer say?</summary>Start with the nomination on 10 January. Rent and meals are unconfirmed. Ask for the official funding terms.</details></div></section>
+<section id="feedback" hidden><h1>Help improve ScholarHelm</h1><p>Leave out names, documents and personal details. Nothing is sent automatically.</p><label>What did the first reply miss?<textarea id="miss"></textarea></label><label>Did the next answer help?<textarea id="help"></textarea></label><button id="draft">Draft feedback</button> <a href="https://github.com/trucht/scholarhelm/issues/new?template=04-feedback.yml" target="_blank" rel="noopener noreferrer">Open the public feedback form</a></section>
+<div class="box" id="result" hidden><label>Review before sharing<textarea id="prompt" rows="9"></textarea></label><button id="copy">Copy text</button><span id="status" role="status"></span></div>
+</main><script>
+'use strict'
+const $=id=>document.getElementById(id)
+const val=id=>$(id).value.trim()
+const show=s=>{$('result').hidden=false;$('prompt').value=s;$('status').textContent='';$('prompt').focus()}
+$('getGuide').onclick=()=>{$('setup').open=true;$('setup').scrollIntoView()}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ for(const t of document.querySelectorAll('nav button')){t.setAttribute('aria-pressed',String(t===b));$(t.dataset.tab).hidden=t!==b}
+ $('result').hidden=true
+}
+$('mode').onchange=()=>{$('awardRow').hidden=val('mode')!=='one'}
+const summary=()=>Array.from(document.querySelectorAll('#discover input')).filter(i=>!i.closest('[hidden]')&&i.value.trim()).map(i=>i.parentNode.textContent+': '+i.value.trim()).join('\n')
+$('ask').onclick=()=>{
+ if(val('mode')==='one'&&!val('award'))return $('award').focus()
+ show([val('mode')==='one'?'Consider only the named award. Find eligible schools and programmes.':'Find scholarships, schools and programmes that fit me. Check sponsor and university sources separately, including local nominations, companies and labs.',
+ 'Study destination: '+$('area').selectedOptions[0].textContent,summary(),
+ 'Check citizenship and residence separately. Explain the fit, gaps, funding for all years and earliest deadlines. Cite current official sources or mark details unverified. Give one next step. Ask before accessing files or scheduling alerts.'].join('\n'))
+}
+$('again').onclick=()=>show('Keep my constraints. '+val('follow')+'. Tell me what changed.')
+const dates=()=>Array.from(document.querySelectorAll('input[type=date]')).filter(i=>i.value).map(i=>i.value+' · '+i.parentNode.textContent).sort()
+$('dates').onclick=()=>{$('first').textContent=dates().length?'Earliest entered date: '+dates()[0]+'. Check missing dates and local cutoffs.':'Enter at least one date.'}
+$('coach').onclick=()=>show([val('task'),...dates(),'Use only evidence I provide. Ask before handling files. Do not submit anything.'].join('\n'))
+$('draft').onclick=()=>show('First reply missed: '+val('miss')+'\nFollow-up result: '+val('help'))
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(val('prompt'));$('status').textContent=' Copied'}catch{$('prompt').select();$('status').textContent=' Text selected. Press Ctrl+C or Command+C.'}}
+const template=new TextDecoder().decode(Uint8Array.from(atob('%%DECK%%'),c=>c.charCodeAt(0)))
+const fields=['Study goal','Evidence of my strengths','Shortlist','Funding gaps','Questions to verify','First action']
+for(const field of fields){const l=document.createElement('label');l.textContent=field;l.append(document.createElement('textarea'));$('notes').append(l)}
+%%RENDER%%
+$('save').onclick=()=>{
+ const html=deck(Array.from(document.querySelectorAll('#notes textarea'),n=>n.value))
+ const a=document.createElement('a');a.download='ScholarHelm-plan.html';a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+</script></body></html>
