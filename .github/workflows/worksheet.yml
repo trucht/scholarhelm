@@ -1,9 +1,8 @@
-name: Worksheet preview
+name: Chat and report preview
 on:
   push:
     paths:
-      - docs/index.html
-      - docs/english.html
+      - tools/build.py
       - tests/worksheet.cjs
       - tests/demo.cjs
       - examples/minh.html
@@ -11,8 +10,7 @@ on:
       - .github/workflows/worksheet.yml
   pull_request:
     paths:
-      - docs/index.html
-      - docs/english.html
+      - tools/build.py
       - tests/worksheet.cjs
       - tests/demo.cjs
       - examples/minh.html
@@ -33,17 +31,6 @@ jobs:
           persist-credentials: false
       - name: Install the test driver in the temporary directory
         run: npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.56.1
-      - name: Test the public worksheet with a fictional profile
-        run: NODE_PATH="$RUNNER_TEMP/node_modules" node tests/worksheet.cjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: worksheet-preview
-          path: |
-            output/preview/worksheet.png
-            output/preview/feedback.png
-            output/preview/mobile.png
-          retention-days: 7
-          if-no-files-found: error
       - name: Verify the fictional slides and capture the demo
         run: |
           python3 skills/scholarhelm/scripts/make_slides.py examples/minh.json "$RUNNER_TEMP/minh.html"

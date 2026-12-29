@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_STORED
 ROOT=Path(__file__).resolve().parents[1]
 BASE='skills/scholarhelm/'
 SKILL=ROOT/BASE
-OUTPUT=ROOT/'docs/index.html'
+OUTPUT=ROOT/'output/dev/index.html'
 SKILL_FILES=[
   "SKILL.md",
   "references/academic-review.md",
@@ -63,7 +63,7 @@ def package(*, standalone=False):
     return dest.getvalue()
 
 
-ENGLISH=ROOT/'docs/english.html'
+ENGLISH=OUTPUT.with_name('english.html')
 
 def build(lang='vi'):
     cases=json.loads((ROOT/'eval/cases.json').read_text(encoding='utf8'))
@@ -114,7 +114,7 @@ def build(lang='vi'):
 
 def artifacts(directory, page):
     directory.mkdir(exist_ok=False, parents=True)
-    files={'ScholarHelm-plugin.zip':package(), 'ScholarHelm.html':build('en'), 'ScholarHelm-vi.html':page,
+    files={'ScholarHelm-plugin.zip':package(), 'minh.html':(ROOT/'examples/minh.html').read_bytes(),
            'ScholarHelm-skill.zip':package(standalone=True),
            'ScholarHelm.txt':(ROOT/'ScholarHelm.txt').read_bytes()}
     hashes=[]
@@ -131,16 +131,20 @@ if __name__=='__main__':
     mode.add_argument('--artifacts',type=Path,help='write plugin, HTML and checksums to a new directory')
     args=p.parse_args()
     expected=build()
-    if args.check or args.artifacts:
-        if not ENGLISH.exists() or ENGLISH.read_bytes()!=build('en'):
-            raise SystemExit('Rebuild the English worksheet')
-        if not OUTPUT.is_file() or OUTPUT.read_bytes()!=expected:
-            raise SystemExit('Offline file is out of date. Run python3 tools/build.py')
-        print('Offline page and package match their sources.')
-        if args.artifacts:
-            artifacts(args.artifacts, expected)
-    else:
-        OUTPUT.parent.mkdir(exist_ok=True)
-        OUTPUT.write_bytes(expected)
-        ENGLISH.write_bytes(build('en'))
-        print('Built docs/index.html')
+    # The historical worksheet is only a local regression fixture.
+    OUTPUT.parent.mkdir(parents=True,exist_ok=True)
+    OUTPUT.write_bytes(expected)
+    ENGLISH.write_bytes(build('en'))
+    for plugin in (False,True):
+        dest=ROOT/'packages'/('ScholarHelm-plugin.zip' if plugin else 'ScholarHelm-skill.zip')
+        data=package(standalone=not plugin)
+        if args.check or args.artifacts:
+            if not dest.exists() or dest.read_bytes()!=data:
+                raise SystemExit('Rebuild '+dest.name)
+        else:
+            dest.parent.mkdir(exist_ok=True)
+            dest.write_bytes(data)
+    if args.artifacts:
+        artifacts(args.artifacts,expected)
+    if not args.check:
+        print('Built direct downloads and local test fixtures')

@@ -2,6 +2,8 @@
 
 Only after consent to create and deliver the file, use this for an explicit request for slides, a downloadable personal recap, or a full personal profile review with enough information. For an approved deck, provide the file with a short recommendation. Avoid producing files for unrelated messages or silent alerts. Use the applicant's language.
 
+Use the existing conversation. Never ask the applicant to fill a form, provide JSON, re-enter answers or open a page to continue. Show advice in chat first. Leave missing facts unconfirmed. If file creation is unavailable, return the summary in chat.
+
 1. Build six short fields from supplied and verified facts. Use a topic instead of a person's name. Include a study goal and intake, one relevant strength with evidence, verified opportunities with source and date, remaining costs, outstanding checks, and the earliest action with deadline. Label unconfirmed details in the text. Do not infer personal details or include identifiers, confidential documents, grades or private links by default. If no options have been verified, state that. Do not send data to an external site.
 2. When local files are supported, put a JSON object with these keys in a private temporary file. Use plain text. Keep values concise, preferably under 250 characters each. Do not pass user text in shell commands. Example keys and types:
 

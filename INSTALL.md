@@ -12,21 +12,22 @@ You can ask in any language your assistant understands. In a new conversation yo
 
 ## Get the files
 
-1. On the [project page](https://github.com/trucht/scholarhelm), choose **Code → Download ZIP** and extract the folder.
-2. Open **docs → english.html** in a browser. If someone gave you **ScholarHelm.html**, open that instead. Both work offline.
-3. Select **Get ScholarHelm**. Choose **Download TXT**, **Download skill ZIP** or **Download plugin ZIP**. You don’t need to fill in the form.
+You can start with the [chat guide](ScholarHelm.txt) alone. If your app accepts uploads, download the matching ZIP directly and leave it zipped.
 
-Read the files before installing them. The GitHub download contains the whole project. The two smaller ZIPs below contain the same skill in different folders. Use the one your app asks for. Keep your CV and transcripts outside these folders.
+- [Download skill ZIP](https://github.com/trucht/scholarhelm/raw/refs/heads/main/packages/ScholarHelm-skill.zip) for skill uploads.
+- [Download plugin ZIP](https://github.com/trucht/scholarhelm/raw/refs/heads/main/packages/ScholarHelm-plugin.zip) for plugin uploads.
+
+Keep personal documents outside the installation folder.
 
 ## Claude
 
-Choose **Download skill ZIP**. In Claude, look for **Plugins → Add → Upload plugin**. If you see **Customize → Skills** instead, choose **+ → Create skill → Upload a skill**. Upload `ScholarHelm-skill.zip` as it is. It contains one folder, `scholarhelm/`, with `SKILL.md`, guides, scripts and templates inside. Enable the skill and try the [example below](#check-the-installation).
+In Claude, look for **Plugins → Add → Upload plugin**. If you see **Customize → Skills** instead, choose **+ → Create skill → Upload a skill**. Upload `ScholarHelm-skill.zip` as it is. It contains one folder, `scholarhelm/`, with `SKILL.md`, guides, scripts and templates inside. Enable the skill and try the [example below](#check-the-installation).
 
 Access depends on your account and settings. [Claude’s upload guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [ZIP layout](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
 
 ## ChatGPT on the web
 
-Choose **Download plugin ZIP**. In ChatGPT on the web, select **Plugins → Add ZIP file** if available. Upload `ScholarHelm-plugin.zip` without extracting it. This ZIP has `plugin.json` and `skills/` at the top. Select ScholarHelm in a new chat and try the [example below](#check-the-installation).
+In ChatGPT on the web, select **Plugins → Add ZIP file** if available. Upload `ScholarHelm-plugin.zip` without extracting it. This ZIP has `plugin.json` and `skills/` at the top. Select ScholarHelm in a new chat and try the [example below](#check-the-installation).
 
 If uploads are disabled, use the [text guide](#start-in-a-chat). [ChatGPT’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 
@@ -73,19 +74,9 @@ New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Ou
 Copy-Item -LiteralPath '.\skills\scholarhelm' -Destination $destination -Recurse
 ```
 
-## Offline worksheet
+## Optional summary
 
-Open `docs/english.html` or the standalone `ScholarHelm.html` in a current browser with JavaScript enabled. Download it first if a preview blocks scripts. No server or hosting is required. The Vietnamese version is available separately in `docs/index.html`.
-
-| Tab | What it does |
-| --- | --- |
-| **Find scholarships** | Create a search prompt. Review the text before copying it to an assistant. |
-| **Prepare to apply** | Compare dates you enter, prepare a coaching prompt or download a blank folder kit. |
-| **My slides** | Enter six short notes, save them and open a separate HTML summary. |
-| **Check an answer** | Compare a sample answer with the expected reasoning. |
-| **Feedback** | Draft feedback and copy it. You decide whether to post it. |
-
-The worksheet works locally. It never checks a live source or sends text to an AI service. Save any export you want to keep before closing the page. Your clipboard, downloads and browser history may persist. Keep them private.
+Ask your assistant to summarise the conversation. If you want a file, confirm the content and destination. The assistant can fill in the slides from the conversation when file tools are available. Open the finished report locally. Keep it private. Advice and follow-ups stay in chat.
 
 ## Check the installation
 
@@ -109,4 +100,4 @@ Expect the assistant to prioritise the **10 January nomination**, flag **housing
 
 - **Claude and ChatGPT.** Imported copies do not receive automatic updates. Review a new version and use the plugin management options available to your account. If you must import a fresh copy, check which copy is active. Use the host’s removal controls to uninstall.
 - **Skill folders.** Keep your application materials outside the skill directory. Move the old skill folder to a private backup location outside all discovery paths, then install the new folder and repeat the check. To roll back, restore the saved version. To uninstall, move only the installed `scholarhelm` folder out of the discovery path.
-- **Offline.** Replace the worksheet with the new download. Separately saved HTML reports remain unchanged.
+- **Reports.** Previously saved summaries stay on your device.

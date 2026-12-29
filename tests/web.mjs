@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import {Buffer} from 'node:buffer'
-const html=fs.readFileSync('docs/index.html','utf8')
+const html=fs.readFileSync('output/dev/index.html','utf8')
 assert(!/<(?:link|script|img|iframe)[^>]+\s(?:href|src)="https?:/i.test(html))
 assert(!/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\b/.test(html))
 assert(!/%%[A-Z]+%%/.test(html))

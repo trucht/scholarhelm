@@ -8,7 +8,7 @@ ScholarHelm is an open-source guide you can use in your AI chat. Tell it what yo
 
 [![Slide 3 of Minh’s plan. AIT and NDHU are the two schools to ask about working with local retailers. Open the 60-second video.](docs/images/shortlist.png)](https://github.com/trucht/scholarhelm/blob/main/docs/video/minh.mp4)
 
-Select the image to see how Minh narrowed three schools down to two, or [read the sample conversation](examples/minh.md).
+Select the image to watch a scripted chat with Minh and see the optional summary at the end, or [read the sample conversation](examples/minh.md).
 
 ## Try it in your chat
 
@@ -99,11 +99,11 @@ You’ll hear about verified new matches or important changes to deadlines, elig
 
 [ScholarHelm Radar](radar/README.md) separately checks a small set of public pages every six hours. It flags changes for review. It has no access to your profile.
 
-## Other ways to start
+## Can I keep my plan?
 
-**Use the full skill** if you want reusable instructions, templates and tools. [Choose a ZIP for your app](INSTALL.md#get-the-files) or [install the skill folder](INSTALL.md#agent-skills).
+Ask in the same chat, “Can you turn what we discussed into a visual summary?” If your assistant can create files, it can use your answers to make a private HTML report with your permission. Open it offline whenever you like. You can also keep the whole plan in chat.
 
-For an optional offline copy of your plan, you can [compare deadlines and save six HTML slides](INSTALL.md#offline-worksheet).
+[Get the skill or plugin ZIP](INSTALL.md#get-the-files) · [Install the skill folder](INSTALL.md#agent-skills)
 
 ## Help improve ScholarHelm
 
