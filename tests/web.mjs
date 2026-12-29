@@ -103,4 +103,45 @@ const guide=fs.readFileSync('ScholarHelm.txt','utf8')
 const content=html.match(/<textarea id="chatGuide"[^>]*>([^<]+)<\/textarea>/)[1]
 assert.equal(content.replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&#x27;', "'").replaceAll('&quot;', '"'),guide)
 assert(html.includes('See Minh’s conversation'))
+const samples=JSON.parse(fs.readFileSync('eval/feedback.json','utf8'))
+get('previewVersion').dataset.version=JSON.parse(fs.readFileSync('plugin.json','utf8')).version
+assert(get('copyReport').disabled)
+get('context').value='PRIVATE-CONTEXT'
+get('home').value='PRIVATE-PROFILE'
+get('prompt').value='PRIVATE-CHAT'
+for(const row of samples){
+ get('reportKind').value=row.id
+ get('firstRating').value='partly'
+ get('repeatCount').value='2'
+ get('nextRating').value='no'
+ get('reportKind').onchange()
+ const draft=get('shortReport').value
+ assert(draft.includes(row.issue))
+ assert(draft.includes(get('previewVersion').dataset.version))
+ assert(!draft.includes('PRIVATE'))
+ assert.match(draft,/Resolved in the next reply — no/)
+ get('repeatCount').value='0'
+ get('repeatCount').onchange()
+ assert.equal(get('nextRating').disabled,true)
+ assert.equal(get('nextRating').value,'')
+ assert.doesNotMatch(get('shortReport').value,/Resolved/)
+ get('reviewKind').value=row.id
+ get('reviewKind').onchange()
+ assert.match(get('verdict').textContent,/Chưa đủ/)
+ for(const [i,key] of ['prompt','followup','control'].entries()){
+  assert.equal(get('reviewQuestion'+i).value,row[key])
+  get('grade'+i+'0').value='pass'
+  get('grade'+i+'1').value='pass'
+ }
+ const score=()=>{get('grade00').onchange();return get('verdict').textContent}
+ assert.match(score(),/Chưa tái hiện/)
+ get('grade00').value='fail'
+ assert.match(score(),/khắc phục/)
+ get('grade20').value='fail'
+ assert.match(score(),/đối chứng cũ/)
+ get('grade21').value='fail'
+ assert.match(score(),/Cần sửa tiếp/)
+}
+assert.equal(run("reportText('bad','partly','2','no')"),'')
+assert.doesNotMatch(run("reportText('fit','PRIVATE','PRIVATE','PRIVATE')"),/PRIVATE/)
 console.log('Offline JS checks passed with a minimal DOM simulation.')

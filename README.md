@@ -68,9 +68,12 @@ ScholarHelm can’t predict your chances. Weekly checks need a scheduling tool a
 
 [Choose a feedback form](https://github.com/trucht/scholarhelm/issues/new/choose). You can write in English or Vietnamese.
 
+- [**Quick feedback**](https://github.com/trucht/scholarhelm/issues/new?template=04-feedback.yml) — one sentence about what you had to ask again and whether the next reply helped.
 - **Scholarship update** — share the official link and what changed.
 - **Bug or incorrect advice** — share a made-up example. If you had to ask twice, tell us what the first answer missed and whether the next one helped.
 - **Idea or translation** — tell us what would make things easier.
+
+We turn recurring problems into [fictional tests](eval/feedback.json). For example, a broader search should find company funding while still respecting someone who only wants one award. [See how we check a fix](CONTRIBUTING.md#check-a-fix).
 
 Keep private documents out of public posts and remove personal details before sharing examples. [Privacy tips](SECURITY.md)
 

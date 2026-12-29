@@ -63,6 +63,7 @@ def package(*, standalone=False):
 
 def build():
     cases=json.loads((ROOT/'eval/cases.json').read_text(encoding='utf8'))
+    feedback=json.loads((ROOT/'eval/feedback.json').read_text(encoding='utf8'))
     diagram=(SKILL/'assets/decision.html').read_text(encoding='utf8')
     import sys
     sys.path.insert(0,str(SKILL/'scripts'))
@@ -87,6 +88,7 @@ def build():
         'LICENSE':re.search(r'<!-- Adapted.*?-->',diagram,re.S)[0],
         'LEAF':leaf,
         'MAP':re.search(r'<svg .*?</svg>',local_map,re.S)[0],
+        'FEEDBACK':json.dumps(feedback,ensure_ascii=False).replace('<',r'\u003c'),
         'CASES':json.dumps(cases,ensure_ascii=False).replace('<',r'\u003c'),
         'ZIP':b64encode(package()).decode(),
         'DECK':b64encode((SKILL/'assets/profile.html').read_bytes()).decode(),

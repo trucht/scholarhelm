@@ -11,7 +11,7 @@ This is a release checklist for the owner. It does not publish anything automati
 
 ## Configure GitHub
 
-1. Enable Issues. Put [the forms](.github/ISSUE_TEMPLATE/) and [the pull request template](.github/pull_request_template.md) on the default branch. Verify that **New issue** shows the three choices and that a new pull request contains the checklist.
+1. Enable Issues. Put [the forms](.github/ISSUE_TEMPLATE/) and [the pull request template](.github/pull_request_template.md) on the default branch. Verify that **New issue** shows the four choices and that a new pull request contains the checklist.
 2. Enable [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) when available. Confirm the private route before inviting sensitive reports.
 3. Enable Actions and check [Offline quality checks](.github/workflows/check.yml). Where supported, require the `quality` check before merging. Keep workflows read-only and avoid secrets on untrusted contributions.
 4. Optional labels include `needs-evidence`, `verified`, `deadline-sensitive`, `needs-test` and `released`. The forms work without pre-created labels. Triage deadlines first and record decisions in the issue.
@@ -36,6 +36,15 @@ The command writes `ScholarHelm.txt`, `ScholarHelm-skill.zip`, `ScholarHelm-plug
 - Verify both language catalogues. Check new official links and record the check date. A synthetic test cannot verify a live deadline.
 - Create a preview release only after owner approval. Attach the generated files with a short change summary, known limitations and update instructions. A GitHub release is independent of OpenAI directory review.
 - If a serious issue escapes, pause distribution, identify affected versions and direct users to a known good build. Keep a regression test for the next release.
+
+## Turn a repeated request into a check
+
+- Group voluntary reports by the behaviour that failed and the version used. The worksheet version alone cannot identify the installed skill or model. Give priority to privacy, false eligibility and missed deadlines even if reported once. For the rest, prioritise repeated, unresolved problems. Keep scholarship updates on the evidence route below.
+- Check whether the cause was a missing source, a tool limit, misunderstood constraints, weak guidance or presentation. Distinguish a new goal from a repeated request. Only change a shared rule for a reproducible pattern. Keep individual preferences local.
+- Reproduce the miss using the [paired checks](CONTRIBUTING.md#check-a-fix). Pick the smallest change that should prevent the first miss. Verify the next reply and an unaffected control. Try a fresh paraphrase. Record the versions, model, tools, date, expected result and observed marks in the pull request. Require review and passing checks. Stop or roll back if the control regresses.
+- Link the fix and version to the issue. After an update, compare first-reply usefulness, next-reply resolution and repeat counts in comparable groups. Count only explicit yes ratings as successes, report partial separately and exclude missing ratings and nonexistent follow-ups. Report sample sizes. Complaint counts cannot estimate satisfaction across all users.
+
+The [worksheet preview check](.github/workflows/worksheet.yml) runs separately from offline checks on a hosted runner. It uses the public worksheet, synthetic inputs and a temporary test driver. Review the desktop and phone screenshots before updating README images. Only the reviewed screenshots belong in the repository.
 
 ## Review a scholarship tip
 

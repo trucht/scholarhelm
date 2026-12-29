@@ -6,6 +6,10 @@ Describe the problem and the outcome. Link an issue if relevant.
 
 For scholarship changes, include the official public source, access date, route and intake. For a behaviour change, include a fictional case that failed and a contrasting case that should still work.
 
+## If this changes advice
+
+Name the fictional case, model, tools and versions. Give the before and after results for the first answer, the next reply and the contrasting case. Note untested cases and anything that got worse. Use no real conversations.
+
 ## Checks
 
 List checks run and results. Mark anything skipped with a reason.

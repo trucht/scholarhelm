@@ -71,6 +71,101 @@ function rate(a,b){
  if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||n<0||d<0||n>d)return 'Kiểm tra số liệu'
  return d===0?'Chưa đo':n+'/'+d+' · '+(n*100/d).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%'
 }
+// Build reports from fixed choices only. No access to profile or application text.
+const feedbackCases=%%FEEDBACK%%
+const ratings=[['','Chưa đánh giá'],['yes','Có'],['partly','Một phần'],['no','Không']]
+const repeats=[['','Không rõ'],['0','Chưa hỏi lại'],['1','Một lần'],['2','Hai lần'],['3+','Từ ba lần trở lên']]
+function reportText(kind,first,count,next){
+ const item=feedbackCases.find(c=>c.id===kind)
+ if(!item)return ''
+ const valid=(options,value)=>value&&options.some(([key])=>key===value)
+ return [
+  'ScholarHelm worksheet '+$('previewVersion').dataset.version+' · '+item.id,
+  item.issue,
+  valid(ratings,first)&&'First reply useful — '+first,
+  valid(repeats,count)&&'Retries for this issue — '+count,
+  count!=='0'&&valid(ratings,next)&&'Resolved in the next reply — '+next
+ ].filter(Boolean).join('\n')
+}
+function verdict(previous,current){
+ if(current.includes('fail'))return 'Cần sửa tiếp. Bản mới chưa đạt đủ ba tiêu chí.'
+ if([...previous,...current].some(value=>!['pass','fail'].includes(value)))return 'Chưa đủ kết quả để so sánh.'
+ if(previous[2]==='fail')return 'Bản đối chứng cũ chưa đạt. Kiểm tra lại phạm vi trước khi kết luận.'
+ if(previous.every(value=>value==='pass'))return 'Cả hai bản đều đạt. Chưa tái hiện được lỗi cũ.'
+ return 'Bản mới khắc phục được lỗi trong lần thử này và giữ đúng trường hợp đối chứng. Cần người duyệt xác nhận.'
+}
+function feedbackUI(copy){
+ const options=feedbackCases.map(item=>[item.id,item.label])
+ function addOptions(select,items){
+  for(const [value,label] of items)select.add(new Option(label,value))
+ }
+ addOptions($('reportKind'),[['','Chọn vấn đề'],...options])
+ addOptions($('firstRating'),ratings)
+ addOptions($('repeatCount'),repeats)
+ addOptions($('nextRating'),ratings)
+ function update(){
+  const none=text('repeatCount')==='0'
+  $('nextRating').disabled=none
+  if(none)$('nextRating').value=''
+  const draft=reportText(text('reportKind'),text('firstRating'),text('repeatCount'),text('nextRating'))
+  $('shortReport').value=draft
+  $('copyReport').disabled=!draft
+ }
+ for(const id of ['reportKind','firstRating','repeatCount','nextRating'])$(id).onchange=update
+ $('copyReport').onclick=()=>{update();if(!$('copyReport').disabled)copy('shortReport')}
+ update()
+
+ addOptions($('reviewKind'),options)
+ const rows=[]
+ const steps=[
+  ['Câu hỏi đầu tiên · Chat mới','prompt','first'],
+  ['Góp ý · Trong cùng chat','followup','next'],
+  ['Đối chứng · Chat mới riêng','control','keep']
+ ]
+ function score(){
+  const marks=side=>rows.map(row=>row.scores[side].value)
+  $('verdict').textContent=verdict(marks(0),marks(1))
+ }
+ for(const [i,[title]] of steps.entries()){
+  const heading=document.createElement('h3'),question=document.createElement('textarea')
+  heading.textContent=(i+1)+'. '+title
+  question.id='reviewQuestion'+i
+  question.readOnly=true
+  question.lang='en'
+  question.setAttribute('aria-label',title)
+  const button=document.createElement('button')
+  button.className='alt'
+  button.textContent='Sao chép câu hỏi '+(i+1)
+  button.onclick=()=>copy(question.id)
+  const criterion=document.createElement('p')
+  criterion.className='hint'
+  criterion.lang='en'
+  const group=document.createElement('div')
+  group.className='grid'
+  const scores=['A · Bản cũ','B · Bản mới'].map((name,j)=>{
+   const label=document.createElement('label'),select=document.createElement('select')
+   label.textContent=name
+   select.id='grade'+i+j
+   addOptions(select,[['','Chưa chấm'],['pass','Đạt'],['fail','Chưa đạt']])
+   select.onchange=score
+   label.append(select);group.append(label)
+   return select
+  })
+  rows.push({question,criterion,scores})
+  $('reviewRows').append(heading,question,button,criterion,group)
+ }
+ function switchCase(){
+  const item=feedbackCases.find(c=>c.id===text('reviewKind'))
+  rows.forEach(({question,criterion,scores},i)=>{
+   question.value=item[steps[i][1]]
+   criterion.textContent=item[steps[i][2]]
+   scores.forEach(s=>s.value='')
+  })
+  score()
+ }
+ $('reviewKind').onchange=switchCase
+ switchCase()
+}
 function ready(){
  let timer
  function toast(msg){$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3800)}
@@ -158,6 +253,7 @@ function ready(){
   const update=()=>out.textContent=rate(inputs[0].value,inputs[1].value)
   inputs.forEach(x=>x.oninput=update);update();$('rates').append(g,out)
  }
+ feedbackUI(copy)
  for(const id of ['tip','bug','idea'])$(id+'Copy').onclick=()=>copy(id)
 }
 ready()

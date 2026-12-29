@@ -10,6 +10,10 @@ Search existing **Issues**, including closed ones. If you find the same award, c
 
 **Everything in a public issue can be copied.** Leave out real applicant names, contact details, grades, application IDs, transcripts, CVs, letters, private URLs and chat exports. Use invented examples. For a possible disclosure of private information, stop and use [the private reporting route](SECURITY.md).
 
+### Quick feedback
+
+Use [Quick feedback](https://github.com/trucht/scholarhelm/issues/new?template=04-feedback.yml) if you had to ask again. One sentence is enough. For example, “I asked twice for company scholarships and the second reply still only showed government awards.” You can also choose **Góp ý** in the offline worksheet, pick a problem and preview the short note. The worksheet only includes the selections you make there and its own version. Your GitHub account and anything you choose to post will be public.
+
 ### Scholarship update
 
 Use this form for a missing opportunity, revised terms, a closed route or a broken official link. One issue should cover one award, intake and route.
@@ -45,6 +49,17 @@ Describe who is stuck, the task and what a successful outcome looks like. For a 
 | Resolution | The maintainer records the source, fix or reason for closing, and the release that contains a change. Installed copies need an update. |
 
 A verified current deadline can be documented on the issue immediately. Durable official links belong in the [source index](skills/scholarhelm/references/sources.json). Date-specific claims belong in the relevant verification note. The skill must recheck the applicable call on each search. Issues are never used as an automatic training feed.
+
+### Check a fix
+
+Pick the matching [fictional test](eval/feedback.json) under **Kiểm thử** in the worksheet. Use the same model, tools and source snapshots for the old version (A) and the proposed change (B).
+
+1. Start a new chat for each version and copy only the first question. Check what each answer gets right before the user has to ask again.
+2. In each chat, send the same short follow-up. Check whether the next answer solves the original problem.
+3. Start separate new chats for the contrasting question. A deeper search should still respect a student who wants only one award.
+4. Mark each answer against the displayed criteria. If the old problem does not appear or either control fails, investigate before claiming an improvement. Try a second phrasing and keep a record of mixed results. Switching examples clears the marks.
+
+Reviewers score the answers. The page compares the marks locally. Automated tests check the form, privacy boundaries and scoring logic. They do not grade an AI. Add a new invented case for a different verified failure. Never paste an applicant's conversation into the test library.
 
 ## Send a pull request
 

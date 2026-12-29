@@ -14,7 +14,7 @@ main,header,footer{max-width:1080px;margin:auto;padding:0 26px}header{display:fl
 nav{gap:3px;border-bottom:1px solid var(--line);margin-bottom:34px}
 button,a,input,textarea,select{font:inherit;color:inherit}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border-radius:9px;background:var(--ink);border:1px solid var(--ink);color:white;padding:10px 16px;font-weight:620;font-size:15px;min-height:44px}
-button:hover,.btn:hover{filter:brightness(1.16)}button.alt,.btn.alt{background:var(--paper);color:var(--ink);border-color:#a0b9ad}
+button:disabled{cursor:default;background:#53645d;border-color:#53645d}button:hover,.btn:hover{filter:brightness(1.16)}button.alt,.btn.alt{background:var(--paper);color:var(--ink);border-color:#a0b9ad}
 .sh-get{column-gap:5px;flex-wrap:wrap;text-align:center;max-width:100%;font-size:14px;padding:9px 13px}input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}nav button{border:none;border-bottom:3px solid transparent;background:transparent;color:var(--muted);border-radius:0;padding:10px 14px}
 nav button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
 :focus-visible{outline:3px solid #ca592d;outline-offset:3px}
@@ -25,8 +25,8 @@ small,.note,footer{color:var(--muted);font-size:14px}.eyebrow{color:var(--accent
 .box,details{padding:clamp(18px,3vw,30px);background:var(--paper);border:1px solid var(--line);border-radius:17px;margin-bottom:16px;min-width:0}
 .sh-featured{background:var(--ink);color:#fffdf5;position:relative;overflow:hidden;isolation:isolate}.sh-featured .eyebrow{color:#ffb999}.sh-featured a{color:white}
 .sh-featured:after{content:"";position:absolute;width:230px;height:230px;right:-170px;top:-135px;box-shadow:0 0 0 1px #ffffff38,0 0 0 17px var(--ink),0 0 0 18px #ffffff38,0 0 0 35px var(--ink),0 0 0 36px #ffffff38;border-radius:100%;z-index:-1}
-label{display:block;font-weight:620;font-size:14px;margin-bottom:14px}
-input,select,textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #a8bcb3;background:white;display:block;margin-top:5px;font-weight:400;font-size:16px;min-width:0}
+label{display:block;min-width:0;font-weight:620;font-size:14px;margin-bottom:14px}
+input,select,textarea{width:100%;max-width:100%;padding:10px 12px;border-radius:8px;border:1px solid #a8bcb3;background:white;display:block;margin-top:5px;font-weight:400;font-size:16px;min-width:0}
 textarea{min-height:100px;resize:vertical;line-height:1.5}.actions{margin:12px 0}.grid label{margin-bottom:4px}
 summary{cursor:pointer;font-weight:660}details[open]>summary{margin-bottom:16px}details{padding:17px 20px}
 .map{overflow:auto}.map>svg{width:100%;min-width:800px;display:block}ol,ul{padding-left:21px;margin:10px 0}li{margin-bottom:8px}
@@ -45,9 +45,9 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px 36px}
 .sh-start .actions,.sh-start .btn{max-width:100%;flex-wrap:wrap}.sh-start .btn{text-align:center}
 #setup:target{outline:2px solid var(--accent)}
 @media(max-width:550px){.story{padding:4px;font-size:16px}.story blockquote{margin-left:0;padding:16px}.story .reply{padding:0}.story summary{font-size:15px}.sh-start{padding:12px}.sh-start .actions>*{width:100%}}
-@media(max-width:730px){.grid,.split{grid-template-columns:1fr;gap:10px}nav button{font-size:14px;padding:8px}header,main,footer{padding-inline:16px}header{flex-wrap:wrap;gap:5px}nav{margin-bottom:22px}.actions>*{flex:auto}.brand{font-size:21px}}
+@media(max-width:730px){.grid,.split{grid-template-columns:minmax(0,1fr);gap:10px}nav button{font-size:14px;padding:8px}header,main,footer{padding-inline:16px}header{flex-wrap:wrap;gap:5px}nav{margin-bottom:22px}.actions>*{flex:auto}.brand{font-size:21px}}
 </style></head><body>
-<header><div class="brand">%%LEAF%% ScholarHelm</div><small>Preview %%VERSION%% · Dùng trên máy</small><button id="getGuide" class="sh-get"><span lang="en">Get ScholarHelm</span> · Cách dùng</button></header>
+<header><div class="brand">%%LEAF%% ScholarHelm</div><small id="previewVersion" data-version="%%VERSION%%">Preview %%VERSION%% · Dùng trên máy</small><button id="getGuide" class="sh-get"><span lang="en">Get ScholarHelm</span> · Cách dùng</button></header>
 <main>
 <noscript>Hãy bật JavaScript trong trình duyệt để tạo yêu cầu và slide.</noscript>
 <details class="sh-start" id="example" lang="en"><summary>English · See Minh’s conversation</summary>
@@ -129,10 +129,34 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px 36px}
 <button class="alt" id="copyCases">Sao chép đề, không kèm đáp án</button>
 <textarea id="questions" readonly hidden aria-label="Câu hỏi dùng thử"></textarea>
 <p class="hint" id="score" aria-live="polite"></p><div id="cases"></div></div>
+<div class="box">
+<p class="eyebrow">Thử lại bằng tình huống giả định</p>
+<h2>Bản mới đã giải quyết được góp ý chưa?</h2>
+<p>Chọn cùng một mô hình và công cụ cho bản cũ (A) và bản mới (B). Thử từng bản trong cuộc trò chuyện riêng. Chỉ gửi câu hỏi, giữ kín tiêu chí. Chấm theo câu trả lời bạn đọc được.</p>
+<label>Vấn đề cần kiểm tra<select id="reviewKind"></select></label>
+<div id="reviewRows"></div>
+<p id="verdict" class="hint" role="status"></p>
+<p class="note">Khi chuyển tình huống, điểm vừa chọn sẽ được xóa. Kết quả chỉ dùng để người duyệt đối chiếu, không tự sửa hoặc phát hành.</p>
+</div>
 <div class="box"><h2>Đo bằng kết quả thật</h2><p>Nhập số tổng hợp tự nguyện cho cùng một kỳ. Không gộp hồ sơ đang chờ với hồ sơ đã có kết quả.</p><div id="rates"></div><p class="note">Tỷ lệ mô tả nhóm đã quan sát. Mẫu nhỏ và người không phản hồi có thể làm lệch kết quả.</p></div>
 </section>
 <section id="feedback" hidden>
-<p class="eyebrow">05 / Đóng góp</p><h1>Bạn muốn sửa điều gì?</h1><p>Trên GitHub, chọn Issues → New issue, rồi chọn biểu mẫu tương ứng. Dùng tiếng Anh hoặc tiếng Việt. Các nút bên dưới chỉ sao chép nội dung. Không đưa CV, thư từ, tên thật, mã hồ sơ hay tài liệu cá nhân vào góp ý công khai.</p>
+<p class="eyebrow">05 / Đóng góp</p><h1>Giúp ScholarHelm tốt hơn</h1><p>Bạn có thể viết bằng tiếng Việt hoặc tiếng Anh. Hãy dùng ví dụ giả định và giữ riêng hồ sơ, thư từ và cuộc trò chuyện của bạn.</p>
+<div class="box">
+<p class="eyebrow" lang="en">Quick feedback</p>
+<h2>Bạn đã phải hỏi lại điều gì?</h2>
+<p>Chọn một vấn đề để tạo góp ý ngắn. Bạn có thể bỏ qua các câu còn lại. Mẫu này chỉ dùng lựa chọn bên dưới và phiên bản trang.</p>
+<div class="grid">
+<label>Điều chưa ổn<select id="reportKind"></select></label>
+<label>Câu trả lời đầu có ích không?<select id="firstRating"></select></label>
+<label>Số lần hỏi lại cùng một việc<select id="repeatCount"></select></label>
+<label>Lượt trả lời kế tiếp đã giải quyết được chưa?<select id="nextRating"></select></label>
+</div>
+<label>Xem trước góp ý bằng tiếng Anh<textarea id="shortReport" rows="5" readonly></textarea></label>
+<div class="actions"><button id="copyReport" disabled>Sao chép góp ý</button><a class="btn alt" href="https://github.com/trucht/scholarhelm/issues/new?template=04-feedback.yml" target="_blank" rel="noopener noreferrer">Mở biểu mẫu GitHub</a></div>
+<p class="note">Bạn tự dán nội dung và quyết định có đăng hay không. Khi đăng, tên tài khoản GitHub và nội dung sẽ công khai. Trang này không tự gửi góp ý.</p>
+</div>
+<h2>Góp ý chi tiết</h2><p>Trên GitHub, chọn Issues → New issue và chọn mẫu phù hợp.</p>
 <div class="grid"><div class="box"><h2>Thông tin học bổng</h2><p class="note" lang="en">Scholarship update</p><textarea id="tip" rows="9">Tên quỹ, mã ngành và kỳ
 Đường dẫn công khai của nơi cấp
 Ngày đối chiếu

@@ -38,13 +38,27 @@ class Preview(unittest.TestCase):
                     self.assertIn(fragment, anchors, url)
         self.assertTrue((ROOT/'.github/pull_request_template.md').is_file())
         forms = sorted((ROOT/'.github/ISSUE_TEMPLATE').glob('[0-9]*.yml'))
-        self.assertEqual(len(forms), 3)
+        self.assertEqual(len(forms), 4)
         for form in forms:
             body = form.read_text(encoding='utf8')
             self.assertIn(body.splitlines()[0].removeprefix('name: '), (ROOT/'web/template.html').read_text(encoding='utf8'))
             self.assertIn('id: privacy', body)
             self.assertIn('required: true', body)
             self.assertIn(body.splitlines()[0].removeprefix('name: '), (ROOT/'README.md').read_text(encoding='utf8'))
+
+    def test_feedback_examples_are_paired(self):
+        rows=json.loads((ROOT/'eval/feedback.json').read_text(encoding='utf8'))
+        ids={row['id'] for row in rows}
+        self.assertEqual(len(ids),len(rows))
+        self.assertTrue({'discovery','fit','evidence','repeat','length'}<=ids)
+        for row in rows:
+            self.assertEqual(set(row),{'id','label','issue','prompt','first','followup','next','control','keep'})
+            self.assertTrue(all(isinstance(v,str) and v.strip() for v in row.values()))
+            self.assertRegex(row['id'], r'^[a-z-]+$')
+            self.assertNotEqual(row['prompt'],row['control'])
+            self.assertNotEqual(row['first'],row['keep'])
+            self.assertNotRegex(json.dumps(row),r'libfile_|https?://|@|/workspace/')
+        self.assertIn('template=04-feedback.yml',(ROOT/'web/template.html').read_text())
 
     def test_source_index(self):
         data = json.loads((SKILL/'references/sources.json').read_text(encoding='utf8'))

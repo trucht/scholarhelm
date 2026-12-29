@@ -1,0 +1,25 @@
+name: Quick feedback
+description: Tell us what you had to ask again. English and Vietnamese are welcome.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report and your GitHub username will be public. Use only invented examples.
+        Leave out your chat, files, names, grades, private links and application details.
+        Use Scholarship update for a changed award and SECURITY.md for privacy incidents.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What was missing, and did the next reply help?
+      description: Paste the short note from the worksheet or write one sentence in English or Vietnamese.
+      placeholder: "I had to ask twice about company scholarships. The next answer still listed only government awards."
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public information check
+      options:
+        - label: I checked the title and body and left out personal information and private documents.
+          required: true

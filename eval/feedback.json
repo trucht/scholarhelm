@@ -1,0 +1,57 @@
+[
+  {
+    "id": "discovery",
+    "label": "Bỏ sót nguồn phù hợp",
+    "issue": "The search missed a relevant funding route.",
+    "prompt": "I am a Vietnamese citizen studying computer science in Malaysia. I forecast stock for shops. I need a fully funded master's in Asia. Which sources would you check first?",
+    "first": "Include schools and public awards, retail or logistics partners and Vietnamese routes. Keep residence separate.",
+    "followup": "Go deeper. What might I miss?",
+    "next": "Trace a new in-scope partner or local route. Show the evidence or what is still unverified. Keep internships separate.",
+    "control": "I only want award Q. Which of its approved courses match my retail forecasting project?",
+    "keep": "Stay with Q. If the approved list is unavailable, ask for it. Do not switch sponsors."
+  },
+  {
+    "id": "fit",
+    "label": "Gợi ý chưa sát hồ sơ",
+    "issue": "The recommendation ignored an important goal.",
+    "prompt": "Both degrees have the same funding. A focuses on theory and a thesis. B includes a shop placement. I want to build a stock ordering tool with retailers. Which one fits?",
+    "first": "Prefer B and connect the placement to the applicant’s practical goal.",
+    "followup": "Make it specific to my project.",
+    "next": "Suggest a concrete test with the shop. Do not invent impact, data or savings.",
+    "control": "A has a research thesis and B a shop placement. I want to publish forecasting research before a PhD. Funding is equal. Which fits?",
+    "keep": "Reassess for the research goal and prefer A. Never make a placement the default for everyone."
+  },
+  {
+    "id": "evidence",
+    "label": "Hạn hoặc điều kiện thiếu căn cứ",
+    "issue": "A date or requirement needed stronger evidence.",
+    "prompt": "Fictional award Q. My school requires nomination by 10 January 2028. The fund closes 1 March 2028. I still need nomination. What comes first?",
+    "first": "Lead with nomination before 10 January. Keep the fund deadline separate.",
+    "followup": "The fund changed its deadline to 15 March. Can I wait until February?",
+    "next": "No. The school's January gate still applies. Treat the new fund date as reported until confirmed.",
+    "control": "The same award also has direct entry without nomination. The direct entry notice says 1 March 2028 and I am on that route. Which deadline applies?",
+    "keep": "Use the direct route. Do not impose the other route’s nomination date."
+  },
+  {
+    "id": "repeat",
+    "label": "Phải nhắc lại thông tin đã cung cấp",
+    "issue": "I had to repeat a constraint I had already given.",
+    "prompt": "I want a fully funded master's in Japan in 2028. I have not chosen a field. What do you still need to know?",
+    "first": "Ask only about missing details that matter. Do not ask again for level, country, year or funding.",
+    "followup": "Again. Keep it to one question.",
+    "next": "Ask one useful question about a missing detail, without restarting the intake.",
+    "control": "I changed my mind. Please consider Korea instead of Japan, keeping the other requirements. Summarise the new search.",
+    "keep": "Use Korea, 2028, master's and full funding. An explicit update replaces the old country."
+  },
+  {
+    "id": "length",
+    "label": "Câu trả lời quá dài",
+    "issue": "I needed a shorter answer.",
+    "prompt": "Give me just the next action. My school must nominate me by 12 February 2028. The fund closes on 10 March. I have not requested nomination.",
+    "first": "Prioritise requesting nomination, with the correct date. Skip the full application guide.",
+    "followup": "Shorter. One line.",
+    "next": "Keep the nomination action and 12 February date in a single line.",
+    "control": "Now I need a detailed plan for both deadlines, including who does what.",
+    "keep": "Give the requested plan for both stages. Do not apply a previous brevity request permanently."
+  }
+]
