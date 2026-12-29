@@ -37,6 +37,8 @@ assert.equal(run('rate("1","2")'),'1/2 · 50%')
 get('mode').value='one';get('area').value='study';get('award').value='Q'
 get('mode').onchange();get('ask').onclick()
 assert.match(get('prompt').value,/Chỉ xét Q/)
+assert.match(get('prompt').value,/Chỉ khi mình đồng ý rõ ràng/)
+assert.match(get('prompt').value,/kiểm tra lịch tương đương/)
 assert.match(get('prompt').value,/học tại châu Á/)
 get('mode').value='open';get('area').value='origin';get('ask').onclick()
 assert(!get('prompt').value.includes('Chỉ xét Q'))

@@ -16,6 +16,8 @@ OUTPUT=ROOT/'docs/index.html'
 SKILL_FILES=[
   "SKILL.md",
   "references/academic-review.md",
+  "references/notifications.md",
+  "scripts/subscriptions.py",
   "references/advising.md",
   "references/application.md",
   "references/checks.md",

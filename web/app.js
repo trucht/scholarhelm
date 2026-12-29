@@ -48,6 +48,7 @@ function searchPrompt(data){
  'Kết hợp các manh mối và rà thêm nguồn chưa thử trước khi trả lời. Tách học bổng đã xác minh, đầu mối chưa rõ và thực tập. Nêu nghĩa vụ làm việc hoặc về nước nếu có.'
  ].filter(Boolean).join(' '),
  'Ghép trường, ngành và học bổng với điểm mạnh của mình, nêu điểm cần cải thiện và kế hoạch theo ngày. Nếu mình chưa hài lòng, giữ các điều kiện đã chốt, xử lý ngay phần chưa sát, nêu thay đổi và chỉ hỏi một câu khi thật cần.',
+ 'Sau khi tư vấn, nếu có công cụ theo dõi riêng tư với tra cứu web, hãy hỏi một lần xem mình có muốn nhận tin mỗi ngày khoảng 8 giờ sáng theo giờ địa phương không. Nêu các tiêu chí tối thiểu sẽ lưu trong tài khoản và cách dừng. Chỉ khi mình đồng ý rõ ràng, kiểm tra lịch tương đương rồi tự tạo một lịch riêng nếu chưa có. Chỉ báo tin mới phù hợp hoặc thay đổi quan trọng đã xác minh, không lặp tin. Xác nhận sau khi kiểm tra lịch hoạt động. Nếu không hỗ trợ, nói rõ.',
  'Nếu thiếu thông tin quyết định, hỏi tối đa ba câu, bỏ qua điều đã biết. Sau đó tra nguồn chính thức theo kỳ và mã ngành, ghi link, ngày kiểm tra, vùng đã rà và phần còn thiếu. Phân biệt nhập học, học bổng, điều kiện và chi phí. Không đoán xác suất. Cho mình bước đầu tiên và hạn sớm nhất đã xác minh. Nếu không truy cập được nguồn, hãy nói rõ.',privacy].filter(Boolean).join('\n')
 }
 function earliest(rows){

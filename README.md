@@ -72,7 +72,13 @@ The text guide works one chat at a time. The full skill adds guides, templates a
 - [Codex, Claude Code, Gemini CLI, Copilot and Cursor](INSTALL.md#agent-skills) · Install the skill folder.
 - [Offline worksheet](INSTALL.md#offline-worksheet) · Compare dates and make slides on your computer.
 
-ScholarHelm can’t predict your chances. Weekly checks need a scheduling tool and your permission.
+## Get private alerts
+
+After your first search, ScholarHelm can ask whether you want updates. Check the filters and say **yes**. On supported apps, your assistant sets up daily checks around 8 a.m. in your time zone. Each person uses their own account.
+
+You’ll hear about new matches or important changes to deadlines, eligibility and funding. Say **“Stop ScholarHelm alerts”** to pause. [How alerts work](radar/review.md#one-time-opt-in)
+
+ScholarHelm can’t predict your chances. The offline worksheet helps you write a request. Your AI app needs private scheduled web searches and notifications to deliver it.
 
 ## Help someone else
 
