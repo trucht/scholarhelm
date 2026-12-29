@@ -30,7 +30,7 @@ Minh wants to help small shops decide what to order each week. That one detail h
 
 ## Where does it look?
 
-ScholarHelm checks universities and scholarship providers. It also follows clues from your background.
+[ScholarHelm Radar](radar/README.md) checks selected public pages every six hours and flags changes for review. The assistant checks universities and scholarship providers. It also follows clues from your background.
 
 - **Your projects.** Minh’s work with a grocery store leads to retail, logistics, research groups and companies that fund students in those fields.
 - **Your citizenship.** A Vietnamese applicant can look into awards for Vietnamese students, agreements between countries and local nomination deadlines. Where you live can open up other options.
