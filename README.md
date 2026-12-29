@@ -1,10 +1,10 @@
 # <img src="skills/scholarhelm/assets/icon.svg" alt="" width="32" height="32"> ScholarHelm
 
-**Find scholarships and schools that fit you.**
+**Find scholarships, schools and programmes that fit you.**
 
-Tell ScholarHelm what you’ve studied and what you’d like to do next. It suggests schools and programmes, explains why they fit your goals and shows which scholarships you could apply for at each one.
+You can start with “I want to study abroad, but I don’t know where.” Tell ScholarHelm what you enjoy, what you’ve studied or something you’ve worked on. It helps you build a shortlist, see what’s strong in your application and plan what to do next.
 
-Ask in your own language. You can start without a shortlist, a CV or a transcript. No coding needed.
+Ask in your own language. You don’t need a CV, a transcript or any coding experience.
 
 [Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [Give feedback](https://github.com/trucht/scholarhelm/issues/new/choose)
 
@@ -14,7 +14,7 @@ Ask in your own language. You can start without a shortlist, a CV or a transcrip
 2. Paste it into your usual AI chat, or attach the file if your app allows it.
 3. Ask your own question or try this one.
 
-> I’m from Vietnam and I studied computer science. I’d like to do a master’s in Asia on a full scholarship. Which schools and programmes would suit me? What scholarships could I apply for at each one?
+> I’m a Vietnamese computer science student. I’ve been helping a grocery store predict how much stock to order. I want a fully funded master’s in Asia, but I haven’t picked a university yet. Where should I start?
 
 Already have a scholarship in mind? Share its name to find out which schools and programmes it covers and how they fit your background.
 
@@ -22,11 +22,29 @@ For current details, your AI needs web access or the official notice. Check the 
 
 ## Meet Minh
 
-Minh found a scholarship for a master’s in Taiwan. Will it cover rent and food? Can the application wait until February?
+Minh wants to help small shops decide what to order each week. That one detail helps narrow down what to study and where to apply.
 
-[![The school must nominate Minh by 25 January. Funding for rent and food is still unclear.](docs/images/minh.jpg)](examples/minh.md)
+[![Minh compares applied data science at AIT, AI at National Dong Hwa University and computer science at KAUST, then gets a plan for the next two months.](docs/images/minh.jpg)](examples/minh.md)
 
-[Read the conversation and the email Minh can send](examples/minh.md). This example uses a fictional scholarship.
+[Read the full conversation, dates and sources](examples/minh.md). Minh is fictional. The programmes are real and the details were checked on 29 December 2026.
+
+## Where does it look?
+
+ScholarHelm checks universities and scholarship providers. It also follows clues from your background.
+
+- **Your projects.** Minh’s work with a grocery store leads to retail, logistics, research groups and companies that fund students in those fields.
+- **Your citizenship.** A Vietnamese applicant can look into awards for Vietnamese students, agreements between countries and local nomination deadlines. Where you live can open up other options.
+- **Your school.** A department may have partner universities, alumni funds or a professor looking for a research assistant.
+
+You’ll see what’s been checked and which leads still need work. Internships and short courses are listed separately from funding for a degree.
+
+## Didn’t get what you needed?
+
+Say what felt off in the same chat. A few words are enough.
+
+> Still too academic. I want to build something a shop can use.
+
+ScholarHelm keeps Minh’s goal of a fully funded master’s in Asia, moves the two hands-on options to the top and suggests a way to test the project in a shop. You can also say “look beyond the usual scholarships”, “check that deadline again” or “just give me the next step”.
 
 ## What else can I ask?
 
@@ -51,13 +69,13 @@ ScholarHelm can’t predict your chances. Weekly checks need a scheduling tool a
 [Choose a feedback form](https://github.com/trucht/scholarhelm/issues/new/choose). You can write in English or Vietnamese.
 
 - **Scholarship update** — share the official link and what changed.
-- **Bug or incorrect advice** — show what went wrong with a made-up example.
+- **Bug or incorrect advice** — share a made-up example. If you had to ask twice, tell us what the first answer missed and whether the next one helped.
 - **Idea or translation** — tell us what would make things easier.
 
 Keep private documents out of public posts and remove personal details before sharing examples. [Privacy tips](SECURITY.md)
 
 ---
 
-Founded and written by [Thanh Truc Huynh](https://github.com/trucht) · Open-source preview
+Made with 💚 by [Truc Huynh](https://github.com/trucht)
 
 [Contribute](CONTRIBUTING.md) · [Read the skill](skills/scholarhelm/SKILL.md) · [Tests](tests/) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
