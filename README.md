@@ -6,11 +6,9 @@ ScholarHelm is an open-source guide you can use in your AI chat. Tell it what yo
 
 [Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [See a full example](examples/minh.md)
 
-[**▶ Watch Minh’s 60-second demo (MP4)**](https://github.com/trucht/scholarhelm/blob/main/docs/video/minh.mp4) · [Download the six HTML slides](https://github.com/trucht/scholarhelm/raw/refs/heads/main/examples/minh.html)
-
 [![Slide 3 of Minh’s plan. AIT and NDHU are the two schools to ask about working with local retailers. Open the 60-second video.](docs/images/shortlist.png)](https://github.com/trucht/scholarhelm/blob/main/docs/video/minh.mp4)
 
-The video walks through a fictional conversation in the offline worksheet and the six slides made from it. It has English captions and no sound. [Download the MP4](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/video/minh.mp4) or [read the conversation](examples/minh.md).
+Select the image to see how Minh narrowed three schools down to two, or [read the sample conversation](examples/minh.md).
 
 ## Try it in your chat
 
@@ -96,11 +94,11 @@ You’ll hear about verified new matches or important changes to deadlines, elig
 
 **Use the full skill** if you want reusable instructions, templates and tools. [Choose a ZIP for your app](INSTALL.md#get-the-files) or [install the skill folder](INSTALL.md#agent-skills).
 
-**Prefer a form?** [Download the Vietnamese worksheet](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/index.html) and open it in your browser. Choose **Tạo yêu cầu tư vấn** to turn your answers into a question. Review it, then paste it into your AI chat.
+**Prefer a form?** [Download the English worksheet](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/english.html) and open it in your browser. Fill in what you know and select **Create my prompt**. Review the text, then paste it into your AI chat.
 
 [![The offline worksheet filled in with Minh’s goal, field, project and funding needs.](docs/images/worksheet.png)](docs/images/worksheet.png)
 
-The worksheet runs on your computer. You can compare dates and save a six-slide HTML summary. It doesn’t send your answers, search the web or schedule alerts. [English guide to the tabs](INSTALL.md#offline-worksheet)
+The worksheet runs on your computer. You can compare dates and save a six-slide HTML summary. It doesn’t send your answers, search the web or schedule alerts. [Guide to the tabs](INSTALL.md#offline-worksheet) · [Vietnamese worksheet](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/index.html)
 
 ## Help improve ScholarHelm
 

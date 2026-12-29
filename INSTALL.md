@@ -13,8 +13,8 @@ You can ask in any language your assistant understands. In a new conversation yo
 ## Get the files
 
 1. On the [project page](https://github.com/trucht/scholarhelm), choose **Code → Download ZIP** and extract the folder.
-2. Open **docs → index.html** in a browser. If someone gave you **ScholarHelm.html**, open that instead. Both work offline.
-3. Select **Get ScholarHelm**. Choose **Copy guide**, **Download TXT**, **Download skill ZIP** or **Download plugin ZIP**. You don’t need to fill in the form.
+2. Open **docs → english.html** in a browser. If someone gave you **ScholarHelm.html**, open that instead. Both work offline.
+3. Select **Get ScholarHelm**. Choose **Download TXT**, **Download skill ZIP** or **Download plugin ZIP**. You don’t need to fill in the form.
 
 Read the files before installing them. The GitHub download contains the whole project. The two smaller ZIPs below contain the same skill in different folders. Use the one your app asks for. Keep your CV and transcripts outside these folders.
 
@@ -75,15 +75,15 @@ Copy-Item -LiteralPath '.\skills\scholarhelm' -Destination $destination -Recurse
 
 ## Offline worksheet
 
-Open `docs/index.html` or the standalone `ScholarHelm.html` in a current browser with JavaScript enabled. Download it first if a preview blocks scripts. No server or hosting is required.
+Open `docs/english.html` or the standalone `ScholarHelm.html` in a current browser with JavaScript enabled. Download it first if a preview blocks scripts. No server or hosting is required. The Vietnamese version is available separately in `docs/index.html`.
 
 | Tab | What it does |
 | --- | --- |
-| **Tìm học bổng** | Create a search prompt. Review the text before copying it to an assistant. |
-| **Chuẩn bị hồ sơ** | Compare dates you enter, prepare a coaching prompt or download a blank folder kit. |
-| **Slide cá nhân** | Enter six short notes, preview them and save a separate HTML summary. |
-| **Kiểm thử** | Try fictional cases and inspect evaluation criteria. |
-| **Đóng góp** | Copy a feedback outline. You decide whether to post it. |
+| **Find scholarships** | Create a search prompt. Review the text before copying it to an assistant. |
+| **Prepare to apply** | Compare dates you enter, prepare a coaching prompt or download a blank folder kit. |
+| **My slides** | Enter six short notes, save them and open a separate HTML summary. |
+| **Check an answer** | Compare a sample answer with the expected reasoning. |
+| **Feedback** | Draft feedback and copy it. You decide whether to post it. |
 
 The worksheet works locally. It never checks a live source or sends text to an AI service. Save any export you want to keep before closing the page. Your clipboard, downloads and browser history may persist. Keep them private.
 
