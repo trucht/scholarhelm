@@ -6,25 +6,13 @@ ScholarHelm is an open-source guide you can use in your AI chat. Tell it what yo
 
 [Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [See a full example](examples/minh.md)
 
-[![Minh asks about a funded master’s in Asia. ScholarHelm asks about a project Minh wants to pursue. Open the 60-second demo.](docs/images/chat.jpg)](https://github.com/trucht/scholarhelm/blob/main/docs/video/minh.mp4)
-
-Select the image to watch a scripted chat with Minh and see the optional summary at the end, or [read the sample conversation](examples/minh.md).
-
 ## Try it in your chat
 
-If you’ve installed ScholarHelm, start talking to it. Otherwise, paste [the short guide](ScholarHelm.txt) into your AI chat first.
+Open the AI chat you already use. If you’ve installed ScholarHelm, select it there. Otherwise, paste [the short guide](ScholarHelm.txt) into the chat first. Then try a question like Minh’s.
 
-> **Minh** — I want a fully funded master’s in Asia. I haven’t picked a school yet.
->
-> **ScholarHelm** — Let’s start with what you enjoy doing. Is there a project you’d like to keep working on during your master’s?
->
-> **Minh** — I study computer science in Vietnam. I’m helping a grocery store predict how much stock to order.
->
-> **ScholarHelm** — I’d start with applied data science and look for programmes where you can work with a retailer. Which country are you a citizen of? That will help me check which scholarships you can apply for.
->
-> **Minh** — Vietnam.
+> I’m a Vietnamese computer science student helping a grocery store decide how much stock to order. I want a fully funded master’s in Asia, but I haven’t picked a school. Where should I start?
 
-This sample shows how the conversation can unfold. Share what you know in your own words. ScholarHelm asks for missing details as they become useful.
+You can start with less. Your assistant will ask about missing details one at a time. There’s no separate ScholarHelm app to open.
 
 Use any language your assistant understands. You can start without a CV or transcript. If you already have one scholarship in mind, share its name and ask which degrees it covers.
 
@@ -61,13 +49,6 @@ We kept AIT and National Dong Hwa on the list and set KAUST aside for now. Minh 
 
 Minh is fictional. The example uses real programmes checked on 29 December 2026. Confirm the current requirements with the school and scholarship provider before applying.
 
-<details>
-<summary>See the first reply Minh got</summary>
-
-[![Sample reply comparing three programmes, a gap in Minh’s project and a two-month plan.](docs/images/minh.jpg)](examples/minh.md)
-
-</details>
-
 ## Where else could I look?
 
 A useful search can start with a detail you might leave off a form.
@@ -102,6 +83,10 @@ You’ll hear about verified new matches or important changes to deadlines, elig
 ## Can I keep my plan?
 
 Ask in the same chat, “Can you turn what we discussed into a visual summary?” If your assistant can create files, it can use your answers to make a private HTML report with your permission. Open it offline whenever you like. You can also keep the whole plan in chat.
+
+Here’s a slide from Minh’s optional HTML report.
+
+![Minh’s report lists AIT and NDHU and suggests asking both schools about a project with a local retailer.](docs/images/shortlist.png)
 
 [Get the skill or plugin ZIP](INSTALL.md#get-the-files) · [Install the skill folder](INSTALL.md#agent-skills)
 
