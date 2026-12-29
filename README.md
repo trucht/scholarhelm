@@ -6,7 +6,7 @@ ScholarHelm is an open-source guide you can use in your AI chat. Tell it what yo
 
 [Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [See a full example](examples/minh.md)
 
-[![Slide 3 of Minh’s plan. AIT and NDHU are the two schools to ask about working with local retailers. Open the 60-second video.](docs/images/shortlist.png)](https://github.com/trucht/scholarhelm/blob/main/docs/video/minh.mp4)
+[![Minh asks about a funded master’s in Asia. ScholarHelm asks about a project Minh wants to pursue. Open the 60-second demo.](docs/images/chat.jpg)](https://github.com/trucht/scholarhelm/blob/main/docs/video/minh.mp4)
 
 Select the image to watch a scripted chat with Minh and see the optional summary at the end, or [read the sample conversation](examples/minh.md).
 
