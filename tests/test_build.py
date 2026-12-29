@@ -34,6 +34,24 @@ class Release(unittest.TestCase):
         self.assertIn('references/scope.md',text)
         self.assertIn('references/preparation.md',text)
 
+    def test_discovery_and_recovery_in_both_formats(self):
+        with ZipFile(BytesIO(build.package(standalone=True))) as skill:
+            entry=skill.read('scholarhelm/SKILL.md').decode()
+            for name,anchor in [('source-review','follow-profile-leads'),('evaluation','when-an-answer-misses')]:
+                path='references/'+name+'.md'
+                self.assertIn(path+'#'+anchor,entry)
+                ref=skill.read('scholarhelm/'+path).decode()
+                self.assertIn(anchor,ref.lower().replace(' ','-'))
+            discovery=skill.read('scholarhelm/references/source-review.md').decode()
+            recovery=skill.read('scholarhelm/references/evaluation.md').decode()
+        guide=(root/'ScholarHelm.txt').read_text()
+        for text in (discovery,guide):
+            for term in ('bilateral','labs','residence','foundation','internship'):
+                self.assertIn(term,text)
+        for text in (recovery,guide):
+            for term in ('again','what changed','constraints'):
+                self.assertIn(term,text)
+
     def test_public_package_sanity(self):
         for name in build.BUNDLE:
             text=(root/name).read_text()

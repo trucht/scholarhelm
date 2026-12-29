@@ -1,21 +1,43 @@
 <div class="story" lang="en">
-  <p class="story-meta"><b>Sample conversation</b> · Fictional scholarship · 2028 intake</p>
+  <p class="story-meta"><b>Sample conversation</b> · Fictional applicant · 2027 intake · Sources checked 29 Dec 2026</p>
   <blockquote>
     <p><strong>Minh · Vietnam</strong></p>
-    <p>I’m from Vietnam and I found a scholarship for a two-year master’s in Taiwan. It covers tuition, but I need help with rent and food too.</p>
-    <p>The website says I have until 15 February. My university says it has to nominate me by 25 January. Can I wait until February?</p>
+    <p>I want to do a fully funded master’s in Asia, but I haven’t picked a university yet. Where should I start?</p>
+    <p>I’m a Vietnamese computer science student graduating in June. My GPA is 3.62/4 and my IELTS score is 7.0. Two lecturers can write references. For my final project, I’m helping a grocery store predict how much stock to order. I’d love to do this for more small shops.</p>
   </blockquote>
   <div class="reply">
     <p><img src="../skills/scholarhelm/assets/icon.svg" width="24" height="24" alt=""> <strong>ScholarHelm</strong></p>
-    <p><strong>Ask your university for a nomination now.</strong> If you wait until February, you’ll miss the 25 January deadline. Ask what documents they need and when they need them.</p>
-    <p>Tuition is covered. Rent and food are still open questions. Before you count on this offer, ask the scholarship office if it pays a living allowance for both years.</p>
+    <p><strong>Minh, I’d start with applied data science.</strong> Your project gives you a good way to choose a programme. Look for one where you can turn a forecast into a better ordering decision for a shop owner.</p>
+    <ol>
+      <li><strong>Asian Institute of Technology, Thailand.</strong> My first pick. You can study machine learning and data engineering together. Choose <a href="https://ait.ac.th/program/data-science-and-ai/">Data Science and AI</a> and ask for the <a href="https://ait.ac.th/financial/royal-thai-government-scholarships/">King’s Scholarship</a>. Your GPA clears the published 3.5 minimum.</li>
+      <li><strong>National Dong Hwa University, Taiwan.</strong> Its <a href="https://www.csie.ndhu.edu.tw/en/resources-en/icdf-scholarship-en/taiwanicdf-scholarship-program/">applied AI master’s</a> fits if you want to work with sales data across many stores. <a href="https://www.icdf.org.tw/wSite/ct?ctNode=31572&amp;mp=2&amp;xItem=12505">TaiwanICDF</a> lists Vietnam and this degree for 2027.</li>
+      <li><strong>KAUST, Saudi Arabia.</strong> Choose <a href="https://www.kaust.edu.sa/en/study/masters-program">Computer Science</a> with the <a href="https://admissions.kaust.edu.sa/fees-funding">KAUST Fellowship</a> if you’d enjoy researching why forecasts fail on unusual weeks. You’ll need a <a href="https://admissions.kaust.edu.sa/how-to-apply/entry-requirements">third referee</a>.</li>
+    </ol>
+    <p><strong>How to strengthen your application.</strong> I can see what you built. I can’t yet tell whether it beats ordering the same amount as last week. Test both on weeks your model hasn’t seen, including a holiday. Tell me where it got things wrong.</p>
+    <p><strong>This week</strong> ask AIT if you can apply before graduation. <strong>By 31 January</strong> aim to have one chart showing that comparison. <strong>By 20 February</strong> aim to submit to AIT. Its two pages give different deadlines.</p>
   </div>
   <details>
-    <summary>Minh asks, “How do I word that email?”</summary>
-    <p><b>Subject</b> · Living costs for the two-year master’s programme</p>
-    <p>Dear Scholarships Team,</p>
-    <p>I’m applying from Vietnam for the 2028 intake. I saw that the scholarship covers tuition. Could you tell me if it also includes a monthly allowance for housing and meals?</p>
-    <p>If so, how much is it, when is the first payment, and what do I need to do to keep it in the second year?</p>
-    <p>Thank you for your help.<br>Minh</p>
+    <summary>See Minh’s application calendar and funding checks</summary>
+    <p>For this example, Minh is finishing an accredited four-year degree in June 2027, wants a first master’s in English and has two academic referees. Minh’s 2026 IELTS Academic scores are at least 6.5 in every band. Minh needs tuition, housing and living expenses throughout. These are candidates to investigate. Admission, funding and affordability still need separate checks.</p>
+    <p><strong>Now through 8 January 2027 · Personal target.</strong> Request an expected-graduation letter, an interim transcript and a third academic reference. Check when the final diploma will be available. Ask the Taiwan representative office handling applications from Vietnam about local requirements and earlier dates before relying on the online deadlines.</p>
+    <p><strong>Thailand · Aim for 20 February.</strong> Apply to <a href="https://ait.ac.th/program/data-science-and-ai/">Computer Science and Communication Technology</a> and select Data Science and Artificial Intelligence. Mention His Majesty the King’s Scholarship in your statement. AIT says there is no separate form. Your degree, current grades and English scores look promising. Ask AIT how it assesses final-year applicants and whether it needs the diploma before selection.</p>
+    <p>The <a href="https://ait.ac.th/admissions/">general admissions page</a> says 28 February. The <a href="https://ait.ac.th/financial/royal-thai-government-scholarships/">award page</a> and <a href="https://ait.ac.th/apply-online/">application page</a> say 31 March for the August 2027 intake. Confirm the controlling date in writing. The scholarship covers tuition, accommodation and a living allowance for 22 months. Check travel, insurance, fees and cash needed before the first payment.</p>
+    <p><strong>Taiwan · Two applications.</strong> The <a href="https://www.csie.ndhu.edu.tw/en/resources-en/icdf-scholarship-en/2027-taiwan-icdf-scholarship-admission-procedure-2/">NDHU portal</a> opens 25 January. Submit before 10 March. Use 9 March as your latest planning date, earlier if local rules require it. Check the bank letter, English proof, two references and NT$1,200 fee. Submit <a href="https://www.icdf.org.tw/wSite/ct?ctNode=31572&amp;mp=2&amp;xItem=12505">TaiwanICDF</a> separately by 15 March.</p>
+    <p>Choose one TaiwanICDF programme. The <a href="https://www.icdf.org.tw/wSite/DownloadFile?file=f1798450473218.pdf&amp;realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v3.pdf&amp;type=attach">2027 guide, pages 3–4, 21 and 25</a> lists Vietnam, NDHU’s International Master Program in Artificial Intelligence and Innovative Applications and support for eligible fees, tuition, housing, living expenses, insurance and flights. Ask about an expected-graduation letter now. The guide requires proof of graduation by 31 July. Verify the two-year terms and first payment date before committing.</p>
+    <p><strong>Saudi Arabia · 4 January to 21 March.</strong> With two referees, I’d skip the rush for 3 January and use <a href="https://admissions.kaust.edu.sa/how-to-apply/admission-timelines">round three</a>. Get each referee’s consent before entering their details. KAUST <a href="https://admissions.kaust.edu.sa/how-to-apply/entry-requirements">sends requests immediately</a>. Check your test validity at enrolment. Use the department’s <a href="https://cs.kaust.edu.sa/topics/forecasting">forecasting seminars</a> to find a research question. Confirm a current supervisor match separately.</p>
+    <p>KAUST normally awards its <a href="https://admissions.kaust.edu.sa/info-and-contact/faqs">fellowship on admission</a>. Check any sponsorship exceptions. The <a href="https://admissions.kaust.edu.sa/fees-funding">package</a> includes tuition, base accommodation, a stipend, insurance and relocation support. Verify the award period, progress rules and any uncovered costs in the offer.</p>
+  </details>
+  <details>
+    <summary>What did Minh’s citizenship and grocery project turn up?</summary>
+    <p><strong>Vietnam → Singapore.</strong> The <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship">VinGroup Graduate Scholarship at NTU</a> supports Vietnamese students in selected STEM programmes. Check the exact 2027 degree and deadline before counting it. Renewal depends on performance. Master’s recipients must return to Vietnam within a year and serve with an eligible employer for as long as they were funded. Check whether that fits your plans for working with small shops.</p>
+    <p><strong>Data science → manufacturing.</strong> <a href="https://ait.ac.th/2026/11/aapico-hitech-pcl-strengthens-its-partnership-with-ait-by-supporting-an-ait-student-with-a-full-masters-degree-scholarship/">AAPICO funded an AIT student</a> and is considering another award for August 2027. Ask AIT if a call has opened, whether Vietnamese students can apply and what employment terms apply. The previous award included a job. Keep this on your watchlist.</p>
+    <p><strong>Vietnam → Mekong region.</strong> The <a href="https://ait.ac.th/financial/royal-thai-government-scholarships/">Loom Nam Khong Pijai award</a> includes Vietnam, but grocery forecasting alone does not establish a fit with its four subject areas. I’d focus on the King’s Scholarship at AIT.</p>
+    <p><strong>Retail experience.</strong> <a href="https://www.fastretailing.com/employment/en/uniqlo/graduate/gmp/">UNIQLO’s Global Management Program</a> is a six-day retail programme in Tokyo, 25–30 July. Ask if graduating in June affects eligibility before applying. The deadline is 28 February 2027 at 09:00 in Japan, 07:00 in Vietnam. It won’t pay for a master’s. For a research internship, check <a href="https://admissions.kaust.edu.sa/study/internships">KAUST’s visiting projects</a> for a relevant topic and student status requirements.</p>
+    <p>This is a targeted search across parts of Asia. It leaves other countries, home university nominations and local partner calls to check. Reopen the current notices before applying.</p>
+  </details>
+  <details>
+    <summary>Minh replies, “Still too academic. I want to build something a shop can use.”</summary>
+    <p><strong>I’d keep AIT and NDHU on your list and set KAUST aside for now.</strong> We’ll keep Asia, 2027 and full funding. AIT’s data engineering elective fits the part you’re missing between predicting demand and giving the shop owner an order they can use.</p>
+    <p>For January, pick one product. Show the quantity the owner would order each week using each method and how often the shop would run out or have stock left. State your assumptions about delivery time and waste. If you only have sales data, show forecast errors instead of claiming savings. Ask each programme whether you can do a project with a local retailer.</p>
   </details>
 </div>

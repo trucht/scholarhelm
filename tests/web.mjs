@@ -28,7 +28,7 @@ const run=code=>vm.runInContext(code,context,{timeout:2500})
 run(html.match(/<script>([\s\S]*?)<\/script>/)[1])
 for (const id of ['tip','bug','idea']) assert.equal(typeof get(id+'Copy').onclick, 'function')
 assert(html.includes('Download plugin ZIP'))
-assert.equal(get('cases').children.length,8)
+assert.equal(get('cases').children.length,11)
 assert.equal(get('task').children.length,10)
 assert(!get('questions').value.includes('Cốt lõi'))
 assert.equal(run('rate("0","0")'),'Chưa đo')
@@ -43,6 +43,38 @@ assert(!get('prompt').value.includes('Chỉ xét Q'))
 assert.match(get('prompt').value,/không giới hạn nơi học/)
 get('area').value='ask';get('ask').onclick()
 assert.match(get('prompt').value,/Đợi mình trả lời/)
+get('experience').value='Dự báo tồn kho'
+get('residence').value='Malaysia'
+get('area').value='study'
+get('ask').onclick()
+assert.match(get('prompt').value,/đối tác của từng bên/)
+assert.match(get('prompt').value,/Nơi cư trú — Malaysia/)
+assert.doesNotMatch(get('prompt').value,/Quốc tịch —|song phương/)
+get('home').value='Việt Nam'
+get('ask').onclick()
+assert.match(get('prompt').value,/Quốc tịch — Việt Nam/)
+assert.match(get('prompt').value,/song phương/)
+assert.match(get('prompt').value,/thực tập/)
+get('mode').value='one'
+get('ask').onclick()
+assert.match(get('prompt').value,/Chỉ xét Q/)
+assert.doesNotMatch(get('prompt').value,/song phương|doanh nghiệp|thực tập/)
+for(const [kind,part] of [['deeper','nguồn chưa rà'],['fit','Xếp lại'],['verify','Mở lại'],['short','Rút gọn']]){
+ get('retryKind').value=kind
+ get('retry').onclick()
+ assert(get('prompt').value.includes(part))
+ assert.match(get('prompt').value,/Giữ nguyên.*một quỹ/)
+ assert.doesNotMatch(get('prompt').value,/Malaysia|Dự báo tồn kho|Việt Nam/)
+}
+const meters=get('rates').children
+assert.equal(meters.filter(n=>n.className==='grid').length,6)
+for (const n of [4,6]){
+ const [good,rated]=meters[n].children.map(el=>el.children[0])
+ good.value='3';rated.value='4';rated.oninput()
+ assert.equal(meters[n+1].textContent,'3/4 · 75%')
+ rated.value='0';good.value='0';good.oninput()
+ assert.equal(meters[n+1].textContent,'Chưa đo')
+}
 tabs[1].onclick()
 get('nomination').value='2028-01-25';get('fund').value='2028-02-15';get('fund').onchange()
 assert.match(get('first').textContent,/25\/01\/2028/)

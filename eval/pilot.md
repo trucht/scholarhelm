@@ -2,11 +2,15 @@
 
 ## Early conversation pilot
 
-A reviewer compared two runs of one model on the same eight [fictional prompts in Vietnamese](cases.json). One run used the early skill and one used the base assistant. Each run received all eight questions together, without browsing. The reviewer knew which was which.
+A reviewer compared two runs of one model on the first eight [fictional prompts in Vietnamese](cases.json). One run used the early skill and one used the base assistant. Each run received all eight questions together, without browsing. The reviewer knew which was which.
 
 Both runs met all eight core criteria. The prompts covered nomination deadlines, costs over the full course, programme codes and intake, hypothetical rejections, application status, missing denominators, another person's privacy and essay rules. On the status question the guided assistant suggested checking the portal or receipt email. On the funding question both runs missed a written renewal confirmation. The guidance was revised afterwards.
 
 This small pilot predates changes to consent, preparation and search scope. It does not establish an advantage over the base assistant, live accuracy or a scholarship success rate.
+
+## Follow-up checks
+
+The last three prompts were added later and have no pilot scores. In a separate multi-turn run, ask for a shortlist, then say only “too generic” and verify a new in-scope source was checked. Repeat with “shorter” and expect a shorter answer with the same constraints and critical dates. Check that feedback stays in chat. Count redundant questions and retries on the same issue. Score first answers and the first reply after feedback separately, leaving unrated replies out of both denominators. Use fictional profiles or voluntary anonymous counts only.
 
 ## Additional manual cases
 

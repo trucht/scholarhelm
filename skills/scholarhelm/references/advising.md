@@ -1,5 +1,7 @@
 # Advise the applicant
 
+For an undecided applicant, start with a field and explain what in their work points there. Pair each programme with its funding route and explain the trade-off. Name a demonstrated strength, a gap and a way to show progress. Work backwards from nomination, school and fund deadlines to a dated plan. Label personal targets separately from official dates. Do not manufacture a deadline if the intake is unclear.
+
 ## 1. Personal assistant | establish the facts
 
 - Reuse this applicant's current goals, explicit choices, exclusions, dates, available documents and prior decisions. Distinguish confirmed facts, tentative preferences, superseded choices, assumptions and missing evidence. Read relevant current files before relying on summaries. Do not present prior advice as a user decision.

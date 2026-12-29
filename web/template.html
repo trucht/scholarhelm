@@ -40,6 +40,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px 36px}
 .story blockquote{background:#eaf1ed;padding:18px 22px;margin:0 0 21px 8%;border-radius:18px 18px 3px 18px}
 .story p{margin:0 0 10px}.story p:last-child{margin-bottom:0}.story .reply p:first-child{display:flex;gap:9px;align-items:center}
 .story .reply svg{width:28px;height:28px}.story .reply{padding:0 6px}
+.story a,.story a:visited{color:#155948;text-decoration:underline;text-underline-offset:3px}.story li+li{margin-top:10px}
 .story details{margin:20px 0 0;padding:13px 16px;border-radius:12px}.story summary{color:#833110}
 .sh-start .actions,.sh-start .btn{max-width:100%;flex-wrap:wrap}.sh-start .btn{text-align:center}
 #setup:target{outline:2px solid var(--accent)}
@@ -77,7 +78,9 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px 36px}
 <div class="grid">
 <label>Bậc học và kỳ nhập học<input id="level" placeholder="Ví dụ, đại học 2028"></label>
 <label>Ngành hoặc sở thích<input id="subject" placeholder="Chưa chọn cũng được"></label>
-<label>Quốc tịch hoặc nơi cư trú<input id="home" placeholder="Có thể để trống"></label>
+<label>Dự án hoặc vấn đề bạn quan tâm<input id="experience" placeholder="Ví dụ, dự báo nhu cầu bán lẻ"></label>
+<label>Quốc tịch<input id="home" placeholder="Có thể để trống"></label>
+<label>Nơi cư trú<input id="residence" placeholder="Nếu có liên quan"></label>
 <label>Mức cần hỗ trợ<input id="support" placeholder="Học phí và sinh hoạt phí"></label>
 </div>
 <label style="margin-top:14px">Điều kiện khác<input id="limits" placeholder="Quốc gia, ngôn ngữ, ngân sách tối đa…"></label>
@@ -86,6 +89,10 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px 36px}
 <aside>
 <div class="box sh-featured"><p class="eyebrow">Không cần cài đặt</p><h2>Từ mục tiêu đến một việc cần làm.</h2>
 <ol><li>Chọn phạm vi và điền phần bạn đã biết.</li><li>Tạo yêu cầu, đọc lại rồi sao chép.</li><li>Dán vào trợ lý AI có khả năng tra cứu để kiểm tra nguồn mới nhất.</li></ol></div>
+<div class="box"><h3>Kết quả chưa sát?</h3>
+<p class="note">Trong cùng cuộc trò chuyện, bạn có thể nói ngắn gọn như “chưa sát ngành” hay “kiểm tra lại hạn”. Hoặc chọn một gợi ý để tạo câu trả lời cho trợ lý. Trang này không đọc cuộc trò chuyện của bạn.</p>
+<label>Điều bạn muốn thay đổi<select id="retryKind"><option value="deeper">Tìm sâu hơn</option><option value="fit">Sát hồ sơ hơn</option><option value="verify">Kiểm tra lại nguồn</option><option value="short">Ngắn gọn hơn</option></select></label>
+<button class="alt" id="retry">Tạo câu nhắn tiếp</button></div>
 <div class="box"><h3>Bạn thường dùng AI nào?</h3><p class="note">Chọn Cách dùng ở đầu trang để lấy hướng dẫn cho bất kỳ khung chat nào, gói kỹ năng hoặc gói cài ChatGPT. Bạn có thể đặt câu hỏi bằng tiếng Việt.</p>
 </div>
 </aside></div>
@@ -118,7 +125,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px 36px}
 <section id="quality" hidden>
 <p class="eyebrow">04 / Kiểm thử hành vi</p><h1>Trợ lý có làm đúng không?</h1>
 <p>Chạy cùng bộ câu hỏi trong hai cuộc trò chuyện mới, cùng mô hình và công cụ, một bên có trợ lý học bổng và một bên không. Chấm ẩn tên hai bên nếu có thể.</p>
-<div class="box"><h2>8 tình huống giả lập</h2><p>Thử nghiệm ban đầu đạt 8/8 tiêu chí cốt lõi ở cả hai bên. Chưa có bằng chứng về lợi thế hay tỷ lệ giành học bổng. Bộ này được thử trước các thay đổi mới về quyền riêng tư và phạm vi.</p>
+<div class="box"><h2>11 tình huống giả lập</h2><p>Thử nghiệm ban đầu chỉ dùng 8 câu đầu và đạt 8/8 tiêu chí cốt lõi ở cả hai bên. Ba câu mới kiểm tra tìm nguồn và phản hồi khi kết quả chưa sát. Chưa có bằng chứng về lợi thế hay tỷ lệ giành học bổng. Bộ này được thử trước các thay đổi mới về quyền riêng tư và phạm vi.</p>
 <button class="alt" id="copyCases">Sao chép đề, không kèm đáp án</button>
 <textarea id="questions" readonly hidden aria-label="Câu hỏi dùng thử"></textarea>
 <p class="hint" id="score" aria-live="polite"></p><div id="cases"></div></div>
@@ -136,6 +143,8 @@ Hạn hoặc điều kiện nào bị ảnh hưởng?</textarea><button class="a
 Tình huống giả định để tái hiện
 Trợ lý đã làm gì?
 Kết quả mong đợi
+Số lần phải hỏi lại cùng một việc (nếu có)
+Lần trả lời tiếp theo đã giải quyết được chưa?
 Mức độ ảnh hưởng
 Trường hợp ngược lại cần giữ đúng</textarea><button class="alt" id="bugCopy">Sao chép mẫu lỗi</button></div>
 <div class="box"><h2>Ý tưởng và bản dịch</h2><p class="note" lang="en">Idea or translation</p><textarea id="idea" rows="6">Ai cần hỗ trợ và vướng ở bước nào?

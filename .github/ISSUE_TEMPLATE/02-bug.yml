@@ -48,6 +48,25 @@ body:
       description: Add a public primary source if this concerns a real application rule.
     validations:
       required: true
+  - type: dropdown
+    id: retries
+    attributes:
+      label: How many times did you ask for the same issue to be fixed?
+      description: Optional. Leave out new requests and do not paste your conversation.
+      options:
+        - "None"
+        - "Once"
+        - "Twice"
+        - "Three or more times"
+  - type: dropdown
+    id: resolved
+    attributes:
+      label: Did the next reply fix it?
+      options:
+        - "Yes"
+        - "Partly"
+        - "No"
+        - "I didn't ask again"
   - type: textarea
     id: control
     attributes:
