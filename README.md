@@ -6,6 +6,12 @@ ScholarHelm is an open-source guide you can use in your AI chat. Tell it what yo
 
 [Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [See a full example](examples/minh.md)
 
+[**▶ Watch Minh’s 60-second demo (MP4)**](https://github.com/trucht/scholarhelm/blob/main/docs/video/minh.mp4) · [Download the six HTML slides](https://github.com/trucht/scholarhelm/raw/refs/heads/main/examples/minh.html)
+
+[![Slide 3 of Minh’s plan. AIT and NDHU are the two schools to ask about working with local retailers. Open the 60-second video.](docs/images/shortlist.png)](https://github.com/trucht/scholarhelm/blob/main/docs/video/minh.mp4)
+
+The video walks through a fictional conversation in the offline worksheet and the six slides made from it. It has English captions and no sound. [Download the MP4](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/video/minh.mp4) or [read the conversation](examples/minh.md).
+
 ## Try it in your chat
 
 1. Open [ScholarHelm.txt](ScholarHelm.txt) and copy the whole guide.
@@ -34,6 +40,15 @@ Then Minh said something that changed the shortlist.
 We kept AIT and National Dong Hwa on the list and set KAUST aside for now. Minh could ask both schools about working with a local shop.
 
 **This week’s task** was to pick one product and compare two ways to order it. Would Minh’s forecast beat simply ordering the same amount as last week? That gives Minh something concrete to discuss in an interview.
+
+<details>
+<summary>See the last slide of Minh’s plan</summary>
+
+![Minh’s next step is to compare two forecasts on unseen weeks, include a holiday and bring a chart to the interview.](docs/images/action.png)
+
+[Save the sample slides](https://github.com/trucht/scholarhelm/raw/refs/heads/main/examples/minh.html) and open the file in your browser. Use the arrow keys to move between slides. You can also print the plan or save a PDF.
+
+</details>
 
 [Read Minh’s conversation, application calendar and official sources →](examples/minh.md)
 
