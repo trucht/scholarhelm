@@ -1,18 +1,12 @@
 # <img src="skills/scholarhelm/assets/icon.svg" alt="" width="32" height="32"> ScholarHelm
 
-**“I found a scholarship. Can I afford to go?”**
+**Find scholarships and schools that fit you.**
 
-ScholarHelm helps you find scholarships, see what you’d still need to pay and decide what to do first. Ask your AI assistant in your own language. You can start without a CV, grades or coding experience.
+Tell ScholarHelm what you’ve studied and what you’d like to do next. It suggests schools and programmes, explains why they fit your goals and shows which scholarships you could apply for at each one.
+
+Ask in your own language. You can start without a shortlist, a CV or a transcript. No coding needed.
 
 [Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [Give feedback](https://github.com/trucht/scholarhelm/issues/new/choose)
-
-## Meet Minh
-
-Minh is applying from Vietnam for a master’s in Taiwan. The scholarship closes in February. Is there time to wait?
-
-[![The school must nominate Minh by 25 January. Funding for rent and food is still unclear.](docs/images/minh.jpg)](examples/minh.md)
-
-[Read the conversation and the email Minh can send](examples/minh.md). This example uses a fictional scholarship.
 
 ## Try it in your chat
 
@@ -20,13 +14,23 @@ Minh is applying from Vietnam for a master’s in Taiwan. The scholarship closes
 2. Paste it into your usual AI chat, or attach the file if your app allows it.
 3. Ask your own question or try this one.
 
-> I’m from Vietnam. I’d like to do a master’s in Asia, but I need help with tuition, rent and food. Where should I start?
+> I’m from Vietnam and I studied computer science. I’d like to do a master’s in Asia on a full scholarship. Which schools and programmes would suit me? What scholarships could I apply for at each one?
 
-For up-to-date answers, your AI needs web access or a copy of the official notice. Double-check dates with the school and the scholarship provider before you apply.
+Already have a scholarship in mind? Share its name to find out which schools and programmes it covers and how they fit your background.
+
+For current details, your AI needs web access or the official notice. Check the requirements with both the school and the scholarship provider before you apply.
+
+## Meet Minh
+
+Minh found a scholarship for a master’s in Taiwan. Will it cover rent and food? Can the application wait until February?
+
+[![The school must nominate Minh by 25 January. Funding for rent and food is still unclear.](docs/images/minh.jpg)](examples/minh.md)
+
+[Read the conversation and the email Minh can send](examples/minh.md). This example uses a fictional scholarship.
 
 ## What else can I ask?
 
-- “Which courses qualify for the scholarship I picked?”
+- “I like both design and computer science. Which programmes should I look into?”
 - “What costs will I have in my second year?”
 - “Which project should I put first on my CV?”
 - “Can we practise one interview question at a time?”
