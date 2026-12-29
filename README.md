@@ -6,7 +6,7 @@ You can start with “I want to study abroad, but I don’t know where.” Tell 
 
 Ask in your own language. You don’t need a CV, a transcript or any coding experience.
 
-[Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [Give feedback](https://github.com/trucht/scholarhelm/issues/new/choose)
+[Try it in your chat](#try-it-in-your-chat) · [See the worksheet](#try-the-offline-worksheet) · [Install the skill](INSTALL.md) · [Give feedback](https://github.com/trucht/scholarhelm/issues/new/choose)
 
 ## Try it in your chat
 
@@ -37,6 +37,16 @@ ScholarHelm checks universities and scholarship providers. It also follows clues
 - **Your school.** A department may have partner universities, alumni funds or a professor looking for a research assistant.
 
 You’ll see what’s been checked and which leads still need work. Internships and short courses are listed separately from funding for a degree.
+
+## Try the offline worksheet
+
+Prefer filling in a few fields? [Download the HTML worksheet](https://github.com/trucht/scholarhelm/raw/refs/heads/main/docs/index.html) and open it in your browser. No setup needed.
+
+Here’s Minh’s search in the Vietnamese worksheet. Choose **Tạo yêu cầu tư vấn** to turn your answers into a question. Read it over, then paste it into your AI chat. The worksheet works offline and only you decide what to share.
+
+[![ScholarHelm’s Vietnamese worksheet with Minh’s goal of a fully funded data science master’s in Asia and the option to search more deeply.](docs/images/worksheet.png)](docs/images/worksheet.png)
+
+You can also compare deadlines, make a six-slide summary or use **Góp ý** to draft feedback. [See the English guide to each tab](INSTALL.md#offline-worksheet).
 
 ## Didn’t get what you needed?
 
