@@ -16,6 +16,8 @@ You can start with less. Your assistant will ask about missing details one at a 
 
 Use any language your assistant understands. You can start without a CV or transcript. If you already have one scholarship in mind, share its name and ask which degrees it covers.
 
+Each recommendation includes the scholarship name, funding amount, what it covers, what you may need to pay and the application deadline. If a figure or date is missing, your assistant should say so and point you to the source.
+
 For current dates and requirements, use an assistant with web access or share the official notice.
 
 ## How Minh went from three schools to two

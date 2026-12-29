@@ -4,7 +4,11 @@ Only after consent to create and deliver the file, use this for an explicit requ
 
 Use the existing conversation. Never ask the applicant to fill a form, provide JSON, re-enter answers or open a page to continue. Show advice in chat first. Leave missing facts unconfirmed. If file creation is unavailable, return the summary in chat.
 
+For every scholarship recommendation, even in shortlists, alerts and HTML, show each award separately: official name, funding amount (currency, basis and duration), coverage, out-of-pocket costs and deadline. Mark unknowns explicitly. Never assume zero. Use one labelled block per award in the options field. For long lists, split into legible slides or add a table to the report. Never truncate the five fields to fit. Include sources and dates checked.
+
 1. Build six short fields from supplied and verified facts. Use a topic instead of a person's name. Include a study goal and intake, one relevant strength with evidence, verified opportunities with source and date, remaining costs, outstanding checks, and the earliest action with deadline. Label unconfirmed details in the text. Do not infer personal details or include identifiers, confidential documents, grades or private links by default. If no options have been verified, state that. Do not send data to an external site.
+For recommendations pass an `awards` array to the slide renderer, one object per award with `name`, `amount`, `coverage`, `self_pay`, `deadline` as text or null. Include the school and programme with the award name. For non-English reports pass translated `award_labels` in this order and an `unknown` marker. Reserve `options` for sources and verification dates. Avoid repeating the same details. For a long shortlist use the custom layout below.
+
 2. When local files are supported, put a JSON object with these keys in a private temporary file. Use plain text. Keep values concise, preferably under 250 characters each. Do not pass user text in shell commands. Example keys and types:
 
 ```json

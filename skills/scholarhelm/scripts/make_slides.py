@@ -5,6 +5,7 @@ from html import escape
 from pathlib import Path
 from argparse import ArgumentParser
 
+from guard import recommendations, DISPLAY_FIELDS
 from sh_locale import ASSETS, load_locale
 from check_contrast import check_profile
 
@@ -17,8 +18,8 @@ def fill(template, values):
 
 
 def render(data):
-    if not isinstance(data, dict) or set(data) - set(FIELDS) - {'lang', 'labels', 'ui'}:
-        raise ValueError('Keep only the six summary fields, lang, labels and ui.')
+    if not isinstance(data, dict) or set(data) - set(FIELDS) - {'lang', 'labels', 'ui', 'awards', 'award_labels', 'unknown'}:
+        raise ValueError('Unexpected report field')
     lang = data.get('lang', 'en')
     if not isinstance(lang, str) or not re.fullmatch('[a-z]{2,3}(-[A-Za-z0-9]{2,8})*', lang):
         raise ValueError('Invalid language')
@@ -33,6 +34,17 @@ def render(data):
         raise ValueError('Provide six headings')
     if not all(isinstance(x, str) and x.strip() for x in labels + [ui[key] for key in CONTROLS]):
         raise ValueError('Use nonempty text for headings and interface labels')
+    if 'awards' in data:
+        headers = data.get('award_labels', ['Scholarship', 'Funding', 'Covers', 'You pay', 'Deadline'])
+        unknown = data.get('unknown', 'Unverified')
+        if (not isinstance(headers, list) or len(headers) != len(DISPLAY_FIELDS)
+                or not all(isinstance(v, str) and v.strip() for v in headers + [unknown])):
+            raise ValueError('Provide five field labels and an unknown marker')
+        blocks = []
+        for row in recommendations(data['awards']):
+            blocks.append('\n'.join(label + ': ' + (unknown if row[key] == 'Unverified' else row[key])
+                                    for label, key in zip(headers, DISPLAY_FIELDS)))
+        data = dict(data, options='\n\n'.join(blocks + ([data['options']] if data.get('options') else [])))
     template = (ASSETS / 'profile.html').read_text(encoding='utf8')
     card = re.search(r'<!-- CARD (.*?) END -->', template)[1]
     template = re.sub(r'<!-- CARD .*? END -->', '', template)

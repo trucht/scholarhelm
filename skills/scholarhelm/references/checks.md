@@ -1,5 +1,23 @@
 # Verify a recommendation before delivery
 
+## Required for every recommendation
+
+For every scholarship recommendation, even in shortlists, alerts and HTML, show each award separately: official name, funding amount (currency, basis and duration), coverage, out-of-pocket costs and deadline. Mark unknowns explicitly. Never assume zero.
+
+Use one row or block per scholarship, programme, intake and route. Keep all five fields together even for a single award, a revised shortlist or a brief reply. Translate labels into the applicant’s language. Include the school, programme, official links and date checked. Explain fit and give the next action separately.
+
+1. **Official name** — identify the exact award and track. If only a school or unnamed funding lead is known, label it as a lead outside the recommendations.
+2. **Funding amount** — distinguish total package value, stipend per month, one-off grant, tuition percentage and maximum cap. State currency, funded period, renewal and conditions where relevant. Never add a stipend twice or treat a package as cash. If no figure is published, say so.
+3. **Coverage** — list confirmed inclusions and limits. Separate tuition, compulsory fees, housing, living costs, travel and insurance. A tuition waiver alone is not full funding.
+4. **Out-of-pocket costs** — list confirmed exclusions and amounts by period. Separate estimates, possible costs, refundable deposits and expenses paid before reimbursement. Show a balance only for comparable figures with clear assumptions. Missing information is not evidence of an exclusion.
+5. **Deadline** — give the earliest binding step first and the scholarship cutoff separately. Include admission, nomination and document cutoffs, year, time and timezone where published. Mark rolling, closed, conflicting and unpublished dates explicitly. Never reuse last year’s date as current.
+
+Check every row before delivery. For missing figures or dates, name what is unverified and where to confirm it. Do not label funding complete when essential costs remain unclear.
+
+With Python, check the proposed display rows using `python3 scripts/guard.py --recommendations ROWS.json` on a temporary array of objects. Use the keys `name`, `amount`, `coverage`, `self_pay`, `deadline` with descriptive text or null. This only normalises the five fields. Preserve the separate evidence checks below. Without Python check each field directly.
+
+## Evidence checks
+
 Apply these checks before an apply recommendation, a changed deadline alert, or a claim of full funding. Use one scoped record per applicant, intake, programme and award. For an admission-only question use only the relevant checks. This is a second pass over evidence, not a way to verify a source by itself.
 
 1. Reopen the authoritative source for each binding fact. Verify dates, track, period, applicant criteria and cost categories independently of the draft. If applicability, current status or reliability is unclear use null. Never resolve a conflict by silently choosing a later date. Keep the earliest known risk visible even if deadlines are incomplete.

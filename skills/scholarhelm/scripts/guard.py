@@ -79,13 +79,43 @@ def repair(record):
     return fixed
 
 
+DISPLAY_FIELDS = ('name', 'amount', 'coverage', 'self_pay', 'deadline')
+
+
+def recommendations(rows):
+    """Keep each award separate. Missing evidence stays visible, never zero."""
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('Supply at least one award')
+    result = []
+    for row in rows:
+        if not isinstance(row, dict) or set(row) - set(DISPLAY_FIELDS):
+            raise ValueError('Unexpected recommendation fields')
+        item = {}
+        for key in DISPLAY_FIELDS:
+            value = row.get(key)
+            if value is not None and not isinstance(value, str):
+                raise ValueError('Use descriptive text with units or null')
+            item[key] = (value or '').strip() or 'Unverified'
+        if item['name'] == 'Unverified':
+            raise ValueError('Keep unnamed leads outside recommendations')
+        result.append(item)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input',type=Path)
     parser.add_argument('--repair',type=Path, help='write a separate new local JSON file')
+    parser.add_argument('--recommendations', action='store_true',
+                        help='normalise per-award display fields only')
     args = parser.parse_args()
     try:
         record = json.loads(args.input.read_text(encoding='utf-8-sig'))
+        if args.recommendations:
+            if args.repair:
+                raise ValueError('Cannot repair evidence in display mode')
+            print(json.dumps(recommendations(record), ensure_ascii=False, indent=2))
+            return 0
         result = audit(record)
         if args.repair:
             candidate = repair(record)
