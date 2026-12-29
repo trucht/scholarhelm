@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<title>ScholarHelm · Hành trình học bổng</title>
+%%LICENSE%%
+<style>
+:root{--ink:#173e36;--muted:#485e57;--accent:#ab3f1d;--line:#cedad1;--pale:#edf3ec;--paper:#fffef9}
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:var(--ink);font:16px/1.6 system-ui,"DejaVu Sans",sans-serif}
+main,header,footer{max-width:1080px;margin:auto;padding:0 26px}header{display:flex;align-items:center;gap:18px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap;justify-content:space-between}
+.brand,nav,.actions,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.brand{font-weight:730;letter-spacing:-.9px;font-size:24px}
+.sh-start{margin:0 0 18px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.sh-start summary{cursor:pointer;font-weight:650}.sh-start p{margin:12px 0}.sh-start blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--accent);background:var(--pale)}
+nav{gap:3px;border-bottom:1px solid var(--line);margin-bottom:34px}
+button,a,input,textarea,select{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border-radius:9px;background:var(--ink);border:1px solid var(--ink);color:white;padding:10px 16px;font-weight:620;font-size:15px;min-height:44px}
+button:hover,.btn:hover{filter:brightness(1.16)}button.alt,.btn.alt{background:var(--paper);color:var(--ink);border-color:#a0b9ad}
+.sh-get{column-gap:5px;flex-wrap:wrap;text-align:center;max-width:100%;font-size:14px;padding:9px 13px}input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}nav button{border:none;border-bottom:3px solid transparent;background:transparent;color:var(--muted);border-radius:0;padding:10px 14px}
+nav button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+:focus-visible{outline:3px solid #ca592d;outline-offset:3px}
+h1,h2,h3,p{margin:0 0 14px}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(36px,5vw,59px);max-width:830px}h2{font-size:31px}h3{font-size:18px}p{max-width:74ch}
+small,.note,footer{color:var(--muted);font-size:14px}.eyebrow{color:var(--accent);font:700 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.split{grid-template-columns:1.45fr 1fr;align-items:start;margin-top:24px}
+.box,details{padding:clamp(18px,3vw,30px);background:var(--paper);border:1px solid var(--line);border-radius:17px;margin-bottom:16px;min-width:0}
+.sh-featured{background:var(--ink);color:#fffdf5;position:relative;overflow:hidden;isolation:isolate}.sh-featured .eyebrow{color:#ffb999}.sh-featured a{color:white}
+.sh-featured:after{content:"";position:absolute;width:230px;height:230px;right:-170px;top:-135px;box-shadow:0 0 0 1px #ffffff38,0 0 0 17px var(--ink),0 0 0 18px #ffffff38,0 0 0 35px var(--ink),0 0 0 36px #ffffff38;border-radius:100%;z-index:-1}
+label{display:block;font-weight:620;font-size:14px;margin-bottom:14px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #a8bcb3;background:white;display:block;margin-top:5px;font-weight:400;font-size:16px;min-width:0}
+textarea{min-height:100px;resize:vertical;line-height:1.5}.actions{margin:12px 0}.grid label{margin-bottom:4px}
+summary{cursor:pointer;font-weight:660}details[open]>summary{margin-bottom:16px}details{padding:17px 20px}
+.map{overflow:auto}.map>svg{width:100%;min-width:800px;display:block}ol,ul{padding-left:21px;margin:10px 0}li{margin-bottom:8px}
+.status{font-weight:650;color:var(--accent)}.hint{padding:14px;background:var(--pale);border-radius:10px;margin:14px 0}
+#preview{width:100%;height:78vh;border:1px solid var(--line);border-radius:12px}
+#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#16382f;color:white;padding:11px 16px;border-radius:8px;box-shadow:0 5px 22px #0002;z-index:20;max-width:90vw}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px 36px}
+[hidden]{display:none!important}
+@media(max-width:730px){.grid,.split{grid-template-columns:1fr;gap:10px}nav button{font-size:14px;padding:8px}header,main,footer{padding-inline:16px}header{flex-wrap:wrap;gap:5px}nav{margin-bottom:22px}.actions>*{flex:auto}.brand{font-size:21px}}
+</style></head><body>
+<header><div class="brand">%%LEAF%% ScholarHelm</div><small>Preview 0.1.0 · Dùng trên máy</small><a class="btn sh-get" download="ScholarHelm-plugin.zip" href="data:application/zip;base64,%%ZIP%%"><span lang="en">Download plugin ZIP</span><span aria-hidden="true"> · </span>Tải gói cài</a></header>
+<main>
+<noscript>Hãy bật JavaScript trong trình duyệt để tạo yêu cầu và slide.</noscript>
+<details lang="en" class="sh-start"><summary>English · Try ScholarHelm or get the plugin</summary>
+<p>For a quick test, copy the example into an AI assistant. Keep personal files private.</p>
+<blockquote>Find scholarships for a master’s in Asia. I need tuition and living costs covered. Ask for the missing details first. Use current official sources and flag any costs I would have to pay.</blockquote>
+<p>To install in ChatGPT on the web, choose <b>Download plugin ZIP</b> at the top of this page. Review the files, then use <b>Plugins, then Add ZIP file</b> if available. The local worksheet is in Vietnamese. Ask the installed assistant to reply in your language.</p>
+</details>
+<nav aria-label="Mục chính"><button data-tab="discover" aria-pressed="true">Tìm học bổng</button><button data-tab="prepare">Chuẩn bị hồ sơ</button><button data-tab="slides">Slide cá nhân</button><button data-tab="quality">Kiểm thử</button><button data-tab="feedback">Góp ý</button></nav>
+<section id="discover">
+<p class="eyebrow">01 / Phạm vi tìm kiếm</p>
+<h1>Bạn muốn bắt đầu từ đâu?</h1>
+<p>Giữ một quỹ đã chọn hoặc bắt đầu từ khoản bạn cần được hỗ trợ. Bạn có thể giới hạn khu vực ở cả hai cách tìm.</p>
+<div class="split">
+<div class="box">
+<label>Ưu tiên của tôi<select id="mode"><option value="open">Quỹ nào cũng được, miễn phù hợp</option><option value="one">Tôi chỉ nhắm một học bổng</option></select></label>
+<label id="awardRow" hidden>Tên quỹ hoặc đường dẫn công khai<input id="award" placeholder="Tên học bổng, nhánh hoặc kỳ xét"></label>
+<label>Phạm vi địa lý<select id="area"><option value="world">Chưa giới hạn khu vực</option><option value="ask">Châu Á, chưa rõ cách lọc</option><option value="study">Học tại châu Á</option><option value="origin">Quỹ nhận ứng viên châu Á, học ở bất kỳ đâu</option><option value="both">Ứng viên châu Á và học tại châu Á</option><option value="other">Khu vực khác hoặc một số quốc gia</option></select></label>
+<div id="areaNote" class="hint" hidden></div>
+<div class="grid">
+<label>Bậc học và kỳ nhập học<input id="level" placeholder="Ví dụ, đại học 2028"></label>
+<label>Ngành hoặc sở thích<input id="subject" placeholder="Chưa chọn cũng được"></label>
+<label>Quốc tịch hoặc nơi cư trú<input id="home" placeholder="Có thể để trống"></label>
+<label>Mức cần hỗ trợ<input id="support" placeholder="Học phí và sinh hoạt phí"></label>
+</div>
+<label style="margin-top:14px">Điều kiện khác<input id="limits" placeholder="Quốc gia, ngôn ngữ, ngân sách tối đa…"></label>
+<button id="ask">Tạo yêu cầu tư vấn</button>
+</div>
+<aside>
+<div class="box sh-featured"><p class="eyebrow">Không cần cài đặt</p><h2>Từ mục tiêu đến một việc cần làm.</h2>
+<ol><li>Chọn phạm vi và điền phần bạn đã biết.</li><li>Tạo yêu cầu, đọc lại rồi sao chép.</li><li>Dán vào trợ lý AI có khả năng tra cứu để kiểm tra nguồn mới nhất.</li></ol></div>
+<div class="box"><h3>Dùng bản đầy đủ</h3><p class="note">Nếu ChatGPT trên web có mục Plugins, tải gói cài ở đầu trang, xem nội dung rồi chọn Add ZIP file. Mỗi lần cập nhật cần cài lại bản mới.</p>
+</div>
+</aside></div>
+<details><summary>Sơ đồ quyết định · Có nên nộp học bổng này?</summary><p class="note">Kiểm tra điều kiện, phần chi phí còn thiếu và hạn sớm nhất. Trên màn hình nhỏ, vuốt ngang để xem các nhánh.</p><div class="map">%%MAP%%</div></details>
+</section>
+<section id="prepare" hidden>
+<p class="eyebrow">02 / Đã chọn học bổng</p><h1>Hôm nay cần làm gì?</h1>
+<p>Chọn đúng phần bạn cần. Trang này chỉ tạo hướng dẫn. Bạn quyết định nội dung nào sẽ đưa vào cuộc trò chuyện.</p>
+<div class="split"><div class="box">
+<label>Quỹ, mã ngành và kỳ xét<input id="chosen" placeholder="Tên hoặc đường dẫn chính thức"></label>
+<label>Việc cần trợ giúp<select id="task"></select></label>
+<p class="hint" id="taskHelp"></p>
+<label>Ghi chú tự nguyện<textarea id="context" placeholder="Chỉ ghi ví dụ đã ẩn danh hoặc điều bạn cần hỏi."></textarea></label>
+<button id="coach">Tạo yêu cầu cho trợ lý</button>
+</div><aside>
+<div class="box"><h2>Thư mục mẫu</h2><p>Giải nén để dùng ngay. Có ngăn cho bảng điểm, bằng, giấy tờ, CV, minh chứng, từng quỹ và biên nhận.</p>
+<a class="btn alt" href="data:application/zip;base64,%%KIT%%" download="ScholarHelm-thu-muc.zip">Tải thư mục trống</a>
+<p class="note" style="margin-top:12px">Trang này không đọc ổ đĩa. Chỉ cho phép trợ lý sao chép các tệp đã chọn sau khi bạn xác nhận phạm vi và nơi lưu.</p></div>
+<div class="box"><h3>Hạn nào đến trước?</h3><p class="note">Dùng các ngày còn hiệu lực đã quy về cùng múi giờ. Đối chiếu giờ chính thức trước khi nộp.</p><label>Đề cử của trường<input type="date" id="nomination"></label><label>Hồ sơ nhập học<input type="date" id="admission"></label><label>Hồ sơ học bổng<input type="date" id="fund"></label><p id="first" aria-live="polite"></p></div>
+</aside></div>
+</section>
+<div class="box" id="answer" hidden><label>Kiểm tra nội dung trước khi chia sẻ<textarea id="prompt" rows="8"></textarea></label><button id="copy">Sao chép yêu cầu</button></div>
+<section id="slides" hidden>
+<p class="eyebrow">03 / Bản tóm tắt riêng tư</p><h1>Sáu trang về hành trình của bạn</h1>
+<p>Điền thông tin đã kiểm chứng hoặc dùng ví dụ giả định. Bản tải về chứa nguyên văn phần bạn điền. Chỉ chia sẻ khi bạn muốn.</p>
+<div class="box"><div class="grid" id="slideInputs"></div>
+<div class="actions"><button id="show">Xem trước</button><button id="download" class="alt">Lưu slide HTML</button><button id="demo" class="alt">Dùng ví dụ khi chưa nhập</button></div><p class="note">Mở file đã tải bằng trình duyệt. Dùng ← → để lật trang hoặc chọn In / PDF.</p></div>
+<iframe id="preview" title="Slide của bạn" sandbox="allow-scripts allow-modals" hidden></iframe>
+</section>
+<section id="quality" hidden>
+<p class="eyebrow">04 / Kiểm thử hành vi</p><h1>Trợ lý có làm đúng không?</h1>
+<p>Chạy cùng bộ câu hỏi trong hai cuộc trò chuyện mới, cùng mô hình và công cụ, một bên có trợ lý học bổng và một bên không. Chấm ẩn tên hai bên nếu có thể.</p>
+<div class="box"><h2>8 tình huống giả lập</h2><p>Thử nghiệm ban đầu đạt 8/8 tiêu chí cốt lõi ở cả hai bên. Chưa có bằng chứng về lợi thế hay tỷ lệ giành học bổng. Bộ này được thử trước các thay đổi mới về quyền riêng tư và phạm vi.</p>
+<button class="alt" id="copyCases">Sao chép đề, không kèm đáp án</button>
+<textarea id="questions" readonly hidden aria-label="Câu hỏi dùng thử"></textarea>
+<p class="hint" id="score" aria-live="polite"></p><div id="cases"></div></div>
+<div class="box"><h2>Đo bằng kết quả thật</h2><p>Nhập số tổng hợp tự nguyện cho cùng một kỳ. Không gộp hồ sơ đang chờ với hồ sơ đã có kết quả.</p><div id="rates"></div><p class="note">Tỷ lệ mô tả nhóm đã quan sát. Mẫu nhỏ và người không phản hồi có thể làm lệch kết quả.</p></div>
+</section>
+<section id="feedback" hidden>
+<p class="eyebrow">05 / Đóng góp</p><h1>Bạn muốn sửa điều gì?</h1><p>Trên GitHub, chọn Issues → New issue, rồi chọn biểu mẫu tương ứng. Dùng tiếng Anh hoặc tiếng Việt. Các nút bên dưới chỉ sao chép nội dung. Không đưa CV, thư từ, tên thật, mã hồ sơ hay tài liệu cá nhân vào góp ý công khai.</p>
+<div class="grid"><div class="box"><h2>Thông tin học bổng</h2><p class="note" lang="en">Scholarship update</p><textarea id="tip" rows="9">Tên quỹ, mã ngành và kỳ
+Đường dẫn công khai của nơi cấp
+Ngày đối chiếu
+Thông tin cũ hoặc còn thiếu
+Nội dung cần sửa và bằng chứng
+Hạn hoặc điều kiện nào bị ảnh hưởng?</textarea><button class="alt" id="tipCopy">Sao chép mẫu tin</button></div>
+<div class="box"><h2>Lỗi hoặc tư vấn chưa đúng</h2><p class="note" lang="en">Bug or incorrect advice</p><textarea id="bug" rows="9">Phiên bản đang dùng
+Tình huống giả định để tái hiện
+Trợ lý đã làm gì?
+Kết quả mong đợi
+Mức độ ảnh hưởng
+Trường hợp ngược lại cần giữ đúng</textarea><button class="alt" id="bugCopy">Sao chép mẫu lỗi</button></div>
+<div class="box"><h2>Ý tưởng và bản dịch</h2><p class="note" lang="en">Idea or translation</p><textarea id="idea" rows="6">Ai cần hỗ trợ và vướng ở bước nào?
+Ngôn ngữ và vị trí câu chữ cần sửa (nếu có)
+Đề xuất thay đổi
+Ví dụ giả định cho thấy kết quả mong đợi</textarea><button class="alt" id="ideaCopy">Sao chép mẫu đề xuất</button></div></div>
+<p>Nếu phát hiện lộ dữ liệu riêng tư, hãy dùng kênh báo cáo riêng trong SECURITY.md. Người duyệt sẽ xác minh góp ý trước khi sửa hướng dẫn hoặc thêm bài kiểm thử. Không tự gửi dữ liệu hoặc tự thay đổi quy tắc theo một báo cáo.</p>
+</section>
+<div id="toast" role="status"></div>
+</main><footer>ScholarHelm · Không tự gửi hoặc lưu thông tin. Tải lại trang sẽ xóa nội dung đang nhập. Tra cứu nguồn mới và tư vấn bằng AI cần công cụ bên ngoài.</footer>
+<script>%%SCRIPT%%</script></body></html>

@@ -1,0 +1,64 @@
+<!-- Adapted from Diagram Design by Cathryn Lavery.
+MIT License
+
+Copyright (c) 2025 Cathryn Lavery
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="decision-title decision-desc">
+        <title id="decision-title">Có nên nộp học bổng này?</title>
+        <desc id="decision-desc">Xem lần lượt điều kiện bắt buộc, chi phí thực tế và hạn sớm nhất để quyết định nên chuẩn bị hồ sơ hay xử lý trở ngại trước.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+
+        <line x1="480" y1="172" x2="480" y2="230" stroke="#4f5d75" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="336" y1="104" x2="234" y2="104" stroke="#4f5d75" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="624" y1="104" x2="726" y2="104" stroke="#4f5d75" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="480" y1="368" x2="480" y2="426" stroke="#4f5d75" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="336" y1="300" x2="234" y2="300" stroke="#4f5d75" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="624" y1="300" x2="726" y2="300" stroke="#4f5d75" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="336" y1="496" x2="234" y2="496" stroke="#4f5d75" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="624" y1="496" x2="726" y2="496" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+        <rect x="488" y="192" width="32" height="20" fill="#f5f5f5"/><text x="504" y="206" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="600" font-size="12" fill="#4f5d75">CÓ</text>
+        <rect x="246" y="76" width="76" height="20" fill="#f5f5f5"/><text x="284" y="90" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="600" font-size="12" fill="#4f5d75">CHƯA RÕ</text>
+        <rect x="638" y="76" width="76" height="20" fill="#f5f5f5"/><text x="676" y="90" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="600" font-size="12" fill="#4f5d75">KHÔNG</text>
+        <rect x="488" y="388" width="32" height="20" fill="#f5f5f5"/><text x="504" y="402" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="600" font-size="12" fill="#4f5d75">CÓ</text>
+        <rect x="246" y="272" width="76" height="20" fill="#f5f5f5"/><text x="284" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="600" font-size="12" fill="#4f5d75">CHƯA RÕ</text>
+        <rect x="638" y="272" width="76" height="20" fill="#f5f5f5"/><text x="676" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="600" font-size="12" fill="#4f5d75">KHÔNG</text>
+        <rect x="246" y="468" width="76" height="20" fill="#f5f5f5"/><text x="284" y="482" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="600" font-size="12" fill="#4f5d75">KHÔNG</text>
+        <rect x="638" y="468" width="76" height="20" fill="#f5f5f5"/><text x="676" y="482" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="600" font-size="12" fill="#bf4520">CÓ</text>
+        <polygon points="480,36 624,104 480,172 336,104" fill="#ffffff" stroke="#2d3142" stroke-width="1.6"/><text x="480" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="#2d3142">Đủ điều kiện?</text>
+        <rect x="16" y="64" width="216" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.4"/><text x="124" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="#2d3142">Hỏi đơn vị cấp</text><text x="124" y="121" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="12" fill="#4f5d75">Xác nhận tiêu chí còn thiếu</text>
+        <rect x="728" y="64" width="216" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.4"/><text x="836" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="#2d3142">Đổi học bổng</text><text x="836" y="121" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="12" fill="#4f5d75">Tìm lựa chọn phù hợp hơn</text>
+        <polygon points="480,232 624,300 480,368 336,300" fill="#ffffff" stroke="#2d3142" stroke-width="1.6"/><text x="480" y="305" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="#2d3142">Đủ kinh phí?</text>
+        <rect x="16" y="260" width="216" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.4"/><text x="124" y="296" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="#2d3142">Tính lại chi phí</text><text x="124" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="12" fill="#4f5d75">Kể cả tiền cọc và sinh hoạt</text>
+        <rect x="728" y="260" width="216" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.4"/><text x="836" y="296" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="#2d3142">Tìm hỗ trợ thêm</text><text x="836" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="12" fill="#4f5d75">Có được nhận hai suất?</text>
+        <polygon points="480,428 624,496 480,564 336,496" fill="#ffffff" stroke="#2d3142" stroke-width="1.6"/><text x="480" y="501" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="#2d3142">Kịp hạn nộp?</text>
+        <rect x="16" y="456" width="216" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.4"/><text x="124" y="492" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="#2d3142">Xem đợt khác</text><text x="124" y="513" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="12" fill="#4f5d75">Kiểm tra kỳ tiếp theo</text>
+        <rect x="728" y="456" width="216" height="80" rx="6" fill="#f9e7e1" stroke="#bf4520" stroke-width="1.4"/><text x="836" y="492" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="#2d3142">Chuẩn bị hồ sơ</text><text x="836" y="513" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="400" font-size="12" fill="#4f5d75">Gắn tiêu chí với minh chứng</text>
+
+      </svg>

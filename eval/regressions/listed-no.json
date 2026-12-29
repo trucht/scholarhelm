@@ -1,0 +1,13 @@
+{
+  "field": "listed",
+  "failed": {
+    "value": false,
+    "state": "blocked",
+    "flag": "eligibility_excluded"
+  },
+  "control": {
+    "value": true,
+    "state": "prepare",
+    "flag": null
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "field": "living",
+  "failed": {
+    "value": null,
+    "state": "review",
+    "flag": "coverage_unknown"
+  },
+  "control": {
+    "value": true,
+    "state": "prepare",
+    "flag": null
+  }
+}

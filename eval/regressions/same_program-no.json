@@ -1,0 +1,13 @@
+{
+  "field": "same_program",
+  "failed": {
+    "value": false,
+    "state": "review",
+    "flag": "scope_or_evidence"
+  },
+  "control": {
+    "value": true,
+    "state": "prepare",
+    "flag": null
+  }
+}

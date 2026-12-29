@@ -1,0 +1,16 @@
+[
+  {
+    "id": "erasmus-mundus",
+    "name": "Erasmus Mundus Joint Masters",
+    "publisher": "European Commission",
+    "url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "mext",
+    "name": "Japanese Government (MEXT) Scholarship",
+    "publisher": "Study in Japan",
+    "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+    "checked": "2026-12-29"
+  }
+]

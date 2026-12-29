@@ -1,0 +1,14 @@
+# Check results and handle feedback
+
+## Two kinds of feedback
+
+- An opportunity correction needs a public issuer link, intake, exact programme/award, affected fact, old and proposed values, date checked and a way to verify. Reopen the primary notice and check the controlling authority. Determine which deadlines, candidates or recommendations change. Treat user tips as leads until verified.
+- A product report needs a short invented or redacted input, expected and actual behaviour, version, severity and steps to repeat. Remove names, contact details, IDs, private links, documents and precise identifying combinations. Use a private channel for personal cases and real decisions. Never post feedback automatically or recommend public uploads of application materials.
+- If a mistake is confirmed, fix the advice, then add a minimal regression case and a counterexample. Verify both before reusing the change. Handle evidence from an individual outcome under [decision review](decision-review.md) and [private learning](learning.md). One win or rejection does not establish cause.
+
+## Measure separately
+
+1. **Correctness.** Use fixed, dated cases with a key kept separate from the prompt. Test the live skill with fresh context and, for a comparison, the same model, tools and prompts without the skill. Blind the reviewer to versions when practical. Track each critical error, including leaked data, incorrect cutoffs, missed binding conditions, fabricated claims and unsafe submission. One critical failure blocks release until corrected and retested. Passing simulations does not establish live accuracy.
+2. **Discovery.** For a bounded official list count matches found divided by all verified relevant matches, and valid recommendations divided by recommendations checked. Report raw counts, exclusions and pending records separately. On live samples reopen the controlling source and verify programme, year, route, eligibility, amount and deadline independently. Do not score unknowns as correct or extrapolate to the world.
+3. **Usefulness.** Ask whether the applicant could name their next step and completed it. Measure time to a verified shortlist, task completion, useful alerts and duplicate or missed changes. Report numerator, denominator, cohort and missing responses. Track instruction tokens separately from total model input, cached input, tool results and output.
+4. **Outcomes.** Use voluntary private follow-up. Count unique applicants by cycle who submitted, were admitted and actually won funding. Also count distinct award applications with final decisions, awards, pending cases and declines. Report scholarships won per decided application separately from applicants funded per submitting applicant. Identify unknown outcomes and nonresponse. With no observed cohort or zero denominator say “not measured”. Do not claim a causal uplift or predict an individual's odds from these figures.
