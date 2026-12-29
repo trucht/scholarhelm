@@ -38,3 +38,6 @@ Inventory.json
 **/06-Slides/
 ScholarHelm-*.html
 ScholarHelm.html
+
+# Reviewed screenshots of fictional examples only
+!/docs/images/minh.jpg

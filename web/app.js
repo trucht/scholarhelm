@@ -57,8 +57,14 @@ function ready(){
  function toast(msg){$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3800)}
  async function copy(id){
    const area=$(id)
-   try{await navigator.clipboard.writeText(area.value);toast('Đã sao chép. Bạn chọn nơi dán nội dung.')}
-   catch{area.hidden=false;area.focus();area.select();toast('Đã chọn nội dung. Nhấn Ctrl+C hoặc ⌘C để sao chép.')}
+   try{await navigator.clipboard.writeText(area.value);toast(id==='chatGuide'?'Copied · Đã sao chép':'Đã sao chép. Bạn chọn nơi dán nội dung.')}
+   catch{area.hidden=false;area.focus();area.select();toast(id==='chatGuide'?'Copy selection · Chọn Sao chép (Ctrl+C / ⌘C)':'Đã chọn nội dung. Nhấn Ctrl+C hoặc ⌘C để sao chép.')}
+ }
+ $('guideCopy').onclick=()=>copy('chatGuide')
+ $('getGuide').onclick=()=>{
+  $('setup').open=true
+  $('chatGuide').focus()
+  $('setup').scrollIntoView({block:'start'})
  }
  function showPrompt(value){
   $('answer').hidden=false;$('prompt').value=value;$('prompt').focus();$('answer').scrollIntoView({block:'center'})

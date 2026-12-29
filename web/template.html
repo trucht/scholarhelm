@@ -35,15 +35,33 @@ summary{cursor:pointer;font-weight:660}details[open]>summary{margin-bottom:16px}
 #toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#16382f;color:white;padding:11px 16px;border-radius:8px;box-shadow:0 5px 22px #0002;z-index:20;max-width:90vw}
 footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px 36px}
 [hidden]{display:none!important}
+.story{max-width:740px;margin:auto;padding:clamp(12px,3vw,28px);font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+.story .story-meta{color:var(--muted);font-size:14px;margin:0 0 18px}
+.story blockquote{background:#eaf1ed;padding:18px 22px;margin:0 0 21px 8%;border-radius:18px 18px 3px 18px}
+.story p{margin:0 0 10px}.story p:last-child{margin-bottom:0}.story .reply p:first-child{display:flex;gap:9px;align-items:center}
+.story .reply svg{width:28px;height:28px}.story .reply{padding:0 6px}
+.story details{margin:20px 0 0;padding:13px 16px;border-radius:12px}.story summary{color:#833110}
+.sh-start .actions,.sh-start .btn{max-width:100%;flex-wrap:wrap}.sh-start .btn{text-align:center}
+#setup:target{outline:2px solid var(--accent)}
+@media(max-width:550px){.story{padding:4px;font-size:16px}.story blockquote{margin-left:0;padding:16px}.story .reply{padding:0}.story summary{font-size:15px}.sh-start{padding:12px}.sh-start .actions>*{width:100%}}
 @media(max-width:730px){.grid,.split{grid-template-columns:1fr;gap:10px}nav button{font-size:14px;padding:8px}header,main,footer{padding-inline:16px}header{flex-wrap:wrap;gap:5px}nav{margin-bottom:22px}.actions>*{flex:auto}.brand{font-size:21px}}
 </style></head><body>
-<header><div class="brand">%%LEAF%% ScholarHelm</div><small>Preview 0.1.0 · Dùng trên máy</small><a class="btn sh-get" download="ScholarHelm-plugin.zip" href="data:application/zip;base64,%%ZIP%%"><span lang="en">Download plugin ZIP</span><span aria-hidden="true"> · </span>Tải gói cài</a></header>
+<header><div class="brand">%%LEAF%% ScholarHelm</div><small>Preview %%VERSION%% · Dùng trên máy</small><button id="getGuide" class="sh-get"><span lang="en">Get ScholarHelm</span> · Cách dùng</button></header>
 <main>
 <noscript>Hãy bật JavaScript trong trình duyệt để tạo yêu cầu và slide.</noscript>
-<details lang="en" class="sh-start"><summary>English · Try ScholarHelm or get the plugin</summary>
-<p>For a quick test, copy the example into an AI assistant. Keep personal files private.</p>
-<blockquote>Find scholarships for a master’s in Asia. I need tuition and living costs covered. Ask for the missing details first. Use current official sources and flag any costs I would have to pay.</blockquote>
-<p>To install in ChatGPT on the web, choose <b>Download plugin ZIP</b> at the top of this page. Review the files, then use <b>Plugins, then Add ZIP file</b> if available. The local worksheet is in Vietnamese. Ask the installed assistant to reply in your language.</p>
+<details class="sh-start" id="example" lang="en"><summary>English · See Minh’s conversation</summary>
+%%STORY%%
+</details>
+<details class="sh-start" id="setup" lang="en"><summary>Use your AI · Dùng với trợ lý AI của bạn</summary>
+<p>Paste the guide and your question into your usual AI chat. It can only check current deadlines if it can access the sources. The worksheet below is in Vietnamese.</p>
+<p lang="vi">Sao chép hướng dẫn, dán vào trợ lý bạn hay dùng rồi hỏi bằng tiếng Việt. Nếu trợ lý không mở được trang của trường, hãy dán phần thông báo cần kiểm tra.</p>
+<label>Chat guide · Hướng dẫn cho AI<textarea id="chatGuide" rows="5" readonly>%%GUIDE%%</textarea></label>
+<div class="actions"><button id="guideCopy">Copy guide · Sao chép</button><a class="btn alt" download="ScholarHelm.txt" href="data:text/plain;charset=utf-8;base64,%%TXT%%">Download TXT</a></div>
+<p><strong>Claude and other skill tools</strong> · Use the skill ZIP if your app accepts a folder containing SKILL.md. For a local agent, extract it and copy the whole scholarhelm folder.</p>
+<a class="btn alt" download="ScholarHelm-skill.zip" href="data:application/zip;base64,%%SKILL%%">Download skill ZIP</a>
+<p><strong>ChatGPT</strong> · If your workspace offers Plugins, choose Add ZIP file and use this plugin instead.</p>
+<a class="btn alt" download="ScholarHelm-plugin.zip" href="data:application/zip;base64,%%ZIP%%">Download plugin ZIP</a>
+<p class="note" lang="vi">Mỗi trợ lý có cách cài khác nhau. Đọc nội dung trước khi dùng. Nếu ứng dụng không nhận ZIP, hãy dùng nút Sao chép ở trên. Trang này không gửi thông tin của bạn đi đâu.</p>
 </details>
 <nav aria-label="Mục chính"><button data-tab="discover" aria-pressed="true">Tìm học bổng</button><button data-tab="prepare">Chuẩn bị hồ sơ</button><button data-tab="slides">Slide cá nhân</button><button data-tab="quality">Kiểm thử</button><button data-tab="feedback">Góp ý</button></nav>
 <section id="discover">
@@ -68,7 +86,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px 36px}
 <aside>
 <div class="box sh-featured"><p class="eyebrow">Không cần cài đặt</p><h2>Từ mục tiêu đến một việc cần làm.</h2>
 <ol><li>Chọn phạm vi và điền phần bạn đã biết.</li><li>Tạo yêu cầu, đọc lại rồi sao chép.</li><li>Dán vào trợ lý AI có khả năng tra cứu để kiểm tra nguồn mới nhất.</li></ol></div>
-<div class="box"><h3>Dùng bản đầy đủ</h3><p class="note">Nếu ChatGPT trên web có mục Plugins, tải gói cài ở đầu trang, xem nội dung rồi chọn Add ZIP file. Mỗi lần cập nhật cần cài lại bản mới.</p>
+<div class="box"><h3>Bạn thường dùng AI nào?</h3><p class="note">Chọn Cách dùng ở đầu trang để lấy hướng dẫn cho bất kỳ khung chat nào, gói kỹ năng hoặc gói cài ChatGPT. Bạn có thể đặt câu hỏi bằng tiếng Việt.</p>
 </div>
 </aside></div>
 <details><summary>Sơ đồ quyết định · Có nên nộp học bổng này?</summary><p class="note">Kiểm tra điều kiện, phần chi phí còn thiếu và hạn sớm nhất. Trên màn hình nhỏ, vuốt ngang để xem các nhánh.</p><div class="map">%%MAP%%</div></details>

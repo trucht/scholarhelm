@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 from base64 import b64encode
+from html import escape
 from io import BytesIO
 import json
 from pathlib import Path
@@ -45,14 +46,18 @@ SKILL_FILES=[
 BUNDLE=['plugin.json','LICENSE','THIRD_PARTY_NOTICES.md'] + [BASE+item for item in SKILL_FILES]
 
 
-def package():
+def package(*, standalone=False):
+    """Ship the same source files under each host's expected ZIP layout."""
     dest=BytesIO()
     with ZipFile(dest,'w') as z:
         for name in BUNDLE:
+            if standalone and name=='plugin.json':
+                continue
             path=ROOT/name
             if path.resolve()!=path or not path.is_file():
                 raise ValueError('Check package input '+name)
-            z.writestr(ZipInfo(name),path.read_bytes(),compress_type=ZIP_STORED)
+            entry='scholarhelm/'+name.removeprefix(BASE) if standalone else name
+            z.writestr(ZipInfo(entry),path.read_bytes(),compress_type=ZIP_STORED)
     return dest.getvalue()
 
 
@@ -68,10 +73,19 @@ def build():
     check_profile((SKILL/'assets/profile.html').read_text(encoding='utf8'))
     styles(diagram)
     local_map=(ROOT/'web/decision.vi.svg').read_text(encoding='utf8')
+    leaf=(SKILL/'assets/icon.svg').read_text(encoding='utf8')
+    story=(ROOT/'examples/minh.md').read_text(encoding='utf8')
+    story=story.replace('<img src="../skills/scholarhelm/assets/icon.svg" width="24" height="24" alt="">',leaf)
+    chat=(ROOT/'ScholarHelm.txt').read_bytes()
     values={
+        'VERSION':escape(json.loads((ROOT/'plugin.json').read_text())['version']),
+        'STORY':story,
+        'GUIDE':escape(chat.decode('utf8')),
+        'TXT':b64encode(chat).decode(),
+        'SKILL':b64encode(package(standalone=True)).decode(),
         'KIT':b64encode(blank.getvalue()).decode(),
         'LICENSE':re.search(r'<!-- Adapted.*?-->',diagram,re.S)[0],
-        'LEAF':(SKILL/'assets/icon.svg').read_text(encoding='utf8'),
+        'LEAF':leaf,
         'MAP':re.search(r'<svg .*?</svg>',local_map,re.S)[0],
         'CASES':json.dumps(cases,ensure_ascii=False).replace('<',r'\u003c'),
         'ZIP':b64encode(package()).decode(),
@@ -87,7 +101,9 @@ def build():
 
 def artifacts(directory, page):
     directory.mkdir(exist_ok=False, parents=True)
-    files={'ScholarHelm-plugin.zip':package(), 'ScholarHelm.html':page}
+    files={'ScholarHelm-plugin.zip':package(), 'ScholarHelm.html':page,
+           'ScholarHelm-skill.zip':package(standalone=True),
+           'ScholarHelm.txt':(ROOT/'ScholarHelm.txt').read_bytes()}
     hashes=[]
     for filename, content in files.items():
         (directory/filename).write_bytes(content)

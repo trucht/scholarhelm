@@ -27,14 +27,14 @@ Run the following command from the project root after checks pass. Choose a fres
 python3 -B tools/build.py --artifacts output/preview
 ```
 
-The command writes `ScholarHelm-plugin.zip`, `ScholarHelm.html` and `SHA256SUMS.txt`. Keep generated assets out of the source tree tracked by Git. Confirm the ZIP has a root manifest and only the intended skill and notices. The source archive and plugin archive serve different purposes.
+The command writes `ScholarHelm.txt`, `ScholarHelm-skill.zip`, `ScholarHelm-plugin.zip`, `ScholarHelm.html` and `SHA256SUMS.txt`. Keep the release directory outside the tracked source. Check that the skill ZIP contains one scholarhelm folder. The plugin ZIP must include a root manifest and a skills folder. Check both for notices and unintended data.
 
 ### Manual release checks
 
-- Import the exact ZIP in an eligible test workspace and run the [fictional example](INSTALL.md#check-the-installation). Verify discovery in Codex on a clean account. If either route is untested, say so in the release notes.
+- Try the text guide in a plain chat. Import the skill ZIP in Claude and the plugin ZIP in ChatGPT where permitted. Run the [fictional example](INSTALL.md#check-the-installation). Verify discovery in Codex on a clean account. If any route is untested, say so in the release notes.
 - Have someone unfamiliar with code try the English quick start. Check the Vietnamese form, download the blank kit, open the example slides offline and print. Test narrow and wide views and a dark-themed preview.
 - Verify both language catalogues. Check new official links and record the check date. A synthetic test cannot verify a live deadline.
-- Create a preview release only after owner approval. Attach the three generated assets with a short change summary, known limitations and update instructions. A GitHub release is independent of OpenAI directory review.
+- Create a preview release only after owner approval. Attach the generated files with a short change summary, known limitations and update instructions. A GitHub release is independent of OpenAI directory review.
 - If a serious issue escapes, pause distribution, identify affected versions and direct users to a known good build. Keep a regression test for the next release.
 
 ## Review a scholarship tip

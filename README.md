@@ -1,71 +1,59 @@
-<img src="skills/scholarhelm/assets/icon.svg" alt="" width="52" height="52">
+# <img src="skills/scholarhelm/assets/icon.svg" alt="" width="32" height="32"> ScholarHelm
 
-# ScholarHelm
+**“I found a scholarship. Can I afford to go?”**
 
-**Find scholarships you can afford and work out what to do first.**
+ScholarHelm helps you find scholarships, see what you’d still need to pay and decide what to do first. Ask your AI assistant in your own language. You can start without a CV, grades or coding experience.
 
-Founded and authored by [Thanh Truc Huynh](https://github.com/trucht).
+[Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [Give feedback](https://github.com/trucht/scholarhelm/issues/new/choose)
 
-ScholarHelm is an open-source skill for AI assistants. Start with a single award or a funding need, at any study level and in any country. You can begin with a question. A CV, transcript and coding experience are all optional.
+## Meet Minh
 
-[Get started](INSTALL.md) · [Contribute a scholarship or fix](CONTRIBUTING.md) · [Privacy and security](SECURITY.md) · [Read the skill](skills/scholarhelm/SKILL.md)
+Minh is applying from Vietnam for a master’s in Taiwan. The scholarship closes in February. Is there time to wait?
 
-## What would it tell me?
+[![The school must nominate Minh by 25 January. Funding for rent and food is still unclear.](docs/images/minh.jpg)](examples/minh.md)
 
-> I have two offers. A covers tuition. B covers tuition and housing for the first year of a two-year degree. I need living costs covered throughout. The scholarship closes on 15 February, but my department needs a nomination by 25 January. What should I do first?
+[Read the conversation and the email Minh can send](examples/minh.md). This example uses a fictional scholarship.
 
-**Example response using fictional details**
+## Try it in your chat
 
-Ask your department for the nomination **before 25 January**. Neither offer confirms the full support you need. A leaves your living expenses open. For B, ask for written confirmation of the living allowance, second-year funding and renewal conditions before you commit.
+1. Open [ScholarHelm.txt](ScholarHelm.txt) and copy the text.
+2. Paste it into your usual AI chat, or attach the file if your app allows it.
+3. Ask your own question or try this one.
 
-The important distinction is between applying on time and being able to afford the offer.
+> I’m from Vietnam. I’d like to do a master’s in Asia, but I need help with tuition, rent and food. Where should I start?
 
-## Choose a starting point
+For up-to-date answers, your AI needs web access or a copy of the official notice. Double-check dates with the school and the scholarship provider before you apply.
 
-| I want to… | Start here |
-| --- | --- |
-| Try the approach in any chat | Copy the prompt below. No installation required. |
-| Use the full skill in ChatGPT | [Import the plugin ZIP](INSTALL.md#chatgpt-on-the-web) if your workspace supports it. |
-| Use it in Codex | [Install the skill folder](INSTALL.md#codex) and invoke `$scholarhelm`. |
-| Work locally without an AI account | [Open the offline worksheet](INSTALL.md#offline-worksheet). The worksheet is in Vietnamese with English quick-start instructions. |
+## What else can I ask?
 
-**Try this prompt**
+- “Which courses qualify for the scholarship I picked?”
+- “What costs will I have in my second year?”
+- “Which project should I put first on my CV?”
+- “Can we practise one interview question at a time?”
+- “I didn’t get the scholarship. What can I learn from this feedback?”
 
-> I want to study for a master’s in Asia. I need tuition, housing and living costs covered. Ask me up to three questions about missing details. Check current official sources for the same intake and programme. Show what each award pays, what I may need to pay up front and the earliest deadline. If you cannot verify a claim, flag it. Keep this in chat.
+## Want the full skill?
 
-Pasting a prompt gives you a sample conversation. Installing the skill adds the review instructions, local tools and templates. The assistant needs web access to check current calls.
+The text guide works one chat at a time. The full skill adds guides, templates and tools. Which tools you can use depends on your app.
 
-## Where it helps
+- [Claude and ChatGPT](INSTALL.md#get-the-files) · Choose the right ZIP for your app.
+- [Codex, Claude Code, Gemini CLI, Copilot and Cursor](INSTALL.md#agent-skills) · Install the skill folder.
+- [Offline worksheet](INSTALL.md#offline-worksheet) · Compare dates and make slides on your computer.
 
-- **Discovery.** Keep one award fixed and work backwards to eligible programmes, or compare awards against your minimum funding needs. Specify where you want to study separately from your citizenship.
-- **Decisions.** Check programme codes, prerequisites, official notices, renewal terms and deadlines for nomination, admission and funding. Identify missing evidence and uncovered costs.
-- **Preparation.** Review a transcript, choose examples for a CV, plan an essay within the provider’s rules or practise an interview. With permission, create a private application folder or a six-page offline HTML summary.
-- **After a decision.** Separate stated feedback from possible explanations, then choose one improvement for the next round.
+ScholarHelm can’t predict your chances. Weekly checks need a scheduling tool and your permission.
 
-Ask in your preferred language. English and Vietnamese slide controls and application templates are included. Application drafts can follow the language required by the school.
+## Help someone else
 
-## What stays private?
+[Choose a feedback form](https://github.com/trucht/scholarhelm/issues/new/choose). You can write in English or Vietnamese.
 
-Start with broad constraints. Keep personal files, exported reports and real decision letters outside this repository. The skill asks before reading or copying private files or creating an application pack. A chat service processes what you send it. A downloaded report or ZIP is unencrypted.
+- **Scholarship update** — share the official link and what changed.
+- **Bug or incorrect advice** — show what went wrong with a made-up example.
+- **Idea or translation** — tell us what would make things easier.
 
-ScholarHelm has no background service. Scheduled checks require a host with scheduling support and your approval. The offline page cannot search live calls, submit an application or send feedback. No search guarantees complete coverage or predicts your odds of winning.
+Keep private documents out of public posts and remove personal details before sharing examples. [Privacy tips](SECURITY.md)
 
-## Help improve ScholarHelm
+---
 
-No coding required. Open **Issues → New issue** and choose a form. Reports in English or Vietnamese are welcome.
+Founded and written by [Thanh Truc Huynh](https://github.com/trucht) · Open-source preview
 
-| What you noticed | What to share |
-| --- | --- |
-| A missing award or changed rule | **Scholarship update** with an official public URL, intake, route and the exact change |
-| Advice that could mislead someone | **Bug or incorrect advice** with a fictional example, observed answer and expected answer |
-| A confusing step or missing language | **Idea or translation** with a concrete example of the improvement |
-
-Please keep private cases out of public issues. [Report sensitive problems privately](SECURITY.md). Maintainers verify scholarship tips against the issuer before changing guidance. A confirmed failure should become a test with a matching case that still works.
-
-Developers can start with the [contribution guide](CONTRIBUTING.md), [automated tests](tests/) and [evaluation notes](eval/pilot.md). The [source index](skills/scholarhelm/references/sources.json) contains discovery links. Always check the current notice for the exact intake.
-
-## Project status
-
-Preview. The [installation guide](INSTALL.md) includes a test that needs no personal information. See [release checks](MAINTAINERS.md) for known gaps, manual testing and packaging.
-
-[MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Contribute](CONTRIBUTING.md) · [Read the skill](skills/scholarhelm/SKILL.md) · [Tests](tests/) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
