@@ -1,0 +1,10 @@
+{
+  "name": "scholarhelm-tools",
+  "interface": {"displayName": "ScholarHelm"},
+  "plugins": [{
+    "name": "scholarhelm",
+    "source": {"source": "local", "path": "./plugins/scholarhelm"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Education"
+  }]
+}

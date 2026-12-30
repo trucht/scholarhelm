@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ait-royal-thai",
+    "name": "Royal Thai Government Scholarships",
+    "publisher": "Asian Institute of Technology",
+    "url": "https://ait.ac.th/financial/royal-thai-government-scholarships/",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "erasmus-mundus",
+    "name": "Erasmus Mundus Joint Masters",
+    "publisher": "European Commission",
+    "url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "mext",
+    "name": "Japanese Government (MEXT) Scholarship",
+    "publisher": "Study in Japan",
+    "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "ntu-vingroup",
+    "name": "VinGroup Graduate Scholarship",
+    "publisher": "Nanyang Technological University",
+    "url": "https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "taiwanicdf",
+    "name": "International Higher Education Scholarship Program",
+    "publisher": "TaiwanICDF",
+    "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31572&mp=2&xItem=12505",
+    "checked": "2026-12-29"
+  }
+]

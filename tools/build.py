@@ -15,6 +15,7 @@ SKILL=ROOT/BASE
 OUTPUT=ROOT/'output/dev/index.html'
 SKILL_FILES=[
   "SKILL.md",
+  "references/updates.md",
   "references/academic-review.md",
   "references/notifications.md",
   "scripts/subscriptions.py",
@@ -130,6 +131,8 @@ if __name__=='__main__':
     mode.add_argument('--check',action='store_true')
     mode.add_argument('--artifacts',type=Path,help='write plugin, HTML and checksums to a new directory')
     args=p.parse_args()
+    from distribution import distribution
+    distribution(BUNDLE, bool(args.check or args.artifacts))
     expected=build()
     # The historical worksheet is only a local regression fixture.
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)

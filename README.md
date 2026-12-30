@@ -4,7 +4,7 @@
 
 ScholarHelm is an open-source guide you can use in your AI chat. Tell it what you’ve studied, what you enjoy or what you hope to do after graduation. It helps you build a shortlist, spot gaps in your application and decide what to do this week.
 
-[Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [See a full example](examples/minh.md)
+[Try it in your chat](#try-it-in-your-chat) · [Install the skill](INSTALL.md) · [Get updates](INSTALL.md#get-updates) · [See a full example](examples/minh.md)
 
 ## Try it in your chat
 
@@ -98,6 +98,10 @@ Here’s how the two awards appear in Minh’s optional HTML report.
 ![The King’s Scholarship covers a 22-month package at AIT. TaiwanICDF lists a monthly allowance at NDHU.](docs/images/awards.png)
 
 [Get the skill or plugin ZIP](INSTALL.md#get-the-files) · [Install the skill folder](INSTALL.md#agent-skills)
+
+## Already using ScholarHelm?
+
+[Set up managed updates](INSTALL.md#get-updates) in a supported ChatGPT workspace or Claude Code. If you use a ZIP or the chat guide, check the [release notes](CHANGELOG.md) before updating. Keep your application documents outside the installation folder.
 
 ## Help improve ScholarHelm
 

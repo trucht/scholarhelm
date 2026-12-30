@@ -1,0 +1,65 @@
+name: Publish ScholarHelm
+on:
+  push:
+    branches: [main]
+    paths: [version.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: scholarhelm-publish
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests
+      - run: python3 -B tools/build.py --artifacts output/release
+      - run: node tests/web.mjs
+      - run: python3 -B tools/faults.py
+      - id: meta
+        run: |
+          python3 -c 'import json; print("version="+json.load(open("version.json"))["version"])' >> "$GITHUB_OUTPUT"
+          awk '/^## / && ++section==2 {exit} section==1' CHANGELOG.md > output/release/notes.md
+          cd output/release
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-release
+          path: output/release/
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-release
+      - name: Publish the tested commit once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Existing release left untouched"
+            exit 0
+          fi
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if existing=$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha 2>/dev/null); then
+            test "$existing" = "$GITHUB_SHA"
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title "ScholarHelm $VERSION" --notes-file notes.md ScholarHelm-plugin.zip ScholarHelm-skill.zip ScholarHelm.txt minh.html SHA256SUMS.txt

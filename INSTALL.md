@@ -96,6 +96,53 @@ Expect the assistant to prioritise the **10 January nomination**, flag **housing
 | Buttons do nothing | Open the downloaded HTML directly in a browser. Some embedded previews disable scripts and downloads. |
 | A slide helper cannot import a module | Restore the entire skill directory from a single release. Keep `assets/locales/` and all sibling scripts together. |
 
+## Get updates
+
+Already using ScholarHelm? Check how you installed it first. Keep private files outside the skill folder. Leave the old copy available until the replacement passes the [installation check](#check-the-installation), then disable the duplicate. Check any existing reminders separately. A saved prompt in an old reminder does not change when the skill updates.
+
+### ChatGPT workspace
+
+If your workspace supports [GitHub marketplace sync](https://help.openai.com/en/articles/20001504), ask an admin to import `https://github.com/trucht/scholarhelm` in **Admin console → Plugins → Marketplaces**. Use branch `main` and leave Path empty. Review the import, installation policy and daily sync setting. Where available, move an existing workspace plugin to GitHub management. An independently uploaded ZIP does not switch channels by itself.
+
+### Claude Code
+
+Run these commands in Claude Code once.
+
+```text
+/plugin marketplace add trucht/scholarhelm
+/plugin install scholarhelm@scholarhelm-tools
+```
+
+Open `/plugin`, select **Marketplaces**, choose **scholarhelm-tools** and enable auto-update. Restart or reload plugins to pick up changes. [Claude Code updates](https://code.claude.com/docs/en/plugins/install)
+
+### Codex CLI
+
+```sh
+codex plugin marketplace add trucht/scholarhelm
+codex plugin add scholarhelm@scholarhelm-tools
+```
+
+Use `codex plugin marketplace upgrade scholarhelm-tools` to refresh the catalogue. Check the installed version separately. Refresh behaviour depends on your client.
+
+### Skills CLI
+
+For an existing install tracked by the [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md), run the following from the original project. Replace `-p` with `-g` for global installs.
+
+```sh
+npx skills check scholarhelm -p --source trucht/scholarhelm
+npx skills update scholarhelm -p --source trucht/scholarhelm
+```
+
+For unattended updates, only if you trust future changes, schedule the second command with `-y` using a trusted local CLI in the same project. Remove that scheduled command to stop. Never run a general update across all skills by mistake.
+
+### ZIP and text copies
+
+Ask “Check my ScholarHelm version” in a chat with web access from 0.7.0 onward. Older copies can check [published versions](https://github.com/trucht/scholarhelm/releases) manually. In ChatGPT use **Upload new version** on the existing plugin where available. Otherwise use the matching package or paste the new text in a new chat. A version check cannot change installed files.
+
+### Roll back
+
+Disable automatic sync first. Use the host’s version history or an earlier verified package from [Releases](https://github.com/trucht/scholarhelm/releases). If your host supports it, pin the marketplace to a known good tag. Resume updates when a fix is ready. Restoring a package cannot restore personal documents.
+
 ## Update or remove
 
 - **Claude and ChatGPT.** Imported copies do not receive automatic updates. Review a new version and use the plugin management options available to your account. If you must import a fresh copy, check which copy is active. Use the host’s removal controls to uninstall.

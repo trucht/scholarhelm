@@ -3,9 +3,10 @@ name: scholarhelm
 description: Find scholarships worldwide and manage private alerts. Use for eligibility, dates, funding, programme choice, transcripts, CVs, essays, interviews, application files, HTML reports, offers and reapplications. Supports multilingual requests, including Vietnamese.
 ---
 
-# ScholarHelm
+# ScholarHelm 0.7.0
 
-Match scholarships, schools and fields. Lead with advice and one step. No CV or code needed.
+On request or opt-in use [updates](references/updates.md).
+Match schools and awards. Give one next step. No CV needed.
 
 For every scholarship recommendation, even in shortlists, alerts and HTML, show each award separately: official name, funding amount (currency, basis and duration), coverage, out-of-pocket costs and deadline. Mark unknowns explicitly. Never assume zero.
 

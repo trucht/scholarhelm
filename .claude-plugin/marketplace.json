@@ -1,0 +1,9 @@
+{
+  "name": "scholarhelm-tools",
+  "owner": {"name": "Truc Huynh"},
+  "plugins": [{
+    "name": "scholarhelm",
+    "source": "./plugins/scholarhelm",
+    "description": "Find scholarships, compare funding and plan applications in your AI chat."
+  }]
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "scholarhelm",
+  "version": "0.7.0",
+  "description": "Explore funding, compare programmes and prepare scholarship applications with documented checks."
+}

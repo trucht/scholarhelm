@@ -1,0 +1,25 @@
+{
+  "slides": {
+    "title": "Scholarship profile",
+    "prev": "Previous",
+    "next": "Next",
+    "print": "Print / PDF",
+    "missing": "Not provided",
+    "labels": [
+      "Study goal",
+      "Evidence of strengths",
+      "Funding options",
+      "Remaining costs",
+      "Open questions",
+      "First action"
+    ]
+  },
+  "workspace": {
+    "00-START.txt": "ScholarHelm    /    Private application folder\n\n1. Put copies in 01-Scans. Keep different scans separate and preserve the originals.\n2. Store only what you need. Use 02-Documents for translations, certified copies, employment records and references. Respect confidential submission rules for references.\n3. Keep the original CV in 03-CV/Originals. Create a new version for each edit. Record evidence in 04-Evidence.\n4. Copy 05-Applications/Template for each award and intake. Keep the call, plan, tailored CV, essays, practice notes, final documents, receipts and outcome together. Mark an application as submitted only after confirmation.\n5. Keep personal slides in 06-Slides. Never send the entire folder to a committee or put it in a public repository. The folder and ZIP are unencrypted. Store them only on trusted devices and in private locations.\n",
+    "03-CV/Review/Checklist.txt": "CV review before submission\n\n[ ] The CV follows the provider's template, language and page limit.\n[ ] Degree titles, dates, roles and responsibilities match the records.\n[ ] Each achievement describes what I did and what evidence supports the result.\n[ ] The reader can distinguish my contribution, the team's results and future plans.\n[ ] I can answer the most likely challenge to my claims.\n[ ] I removed draft notes, confidential details and unsupported figures.\n",
+    "04-Evidence/Stories.txt": "Use one copy for each example\n\nPublished selection criterion\nContext and challenge\nMy decision and alternatives\nOther contributors\nObserved results and limitations\nEvidence or a person who can verify my account\nWhat I would change\n",
+    "05-Applications/Template/02-Plan/Plan.txt": "Scholarship, programme code and intake\nOfficial source and date checked\nOutstanding requirements\nEarliest deadline, time and time zone\nCosts with no confirmed funding\nFirst action today\n\nFor each step, record the owner, dependencies, target date, official deadline and proof of completion.\nTrack nomination, admission, funding, references, fees and acceptance separately where applicable.\n",
+    "05-Applications/Template/04-Essays/Outline.txt": "Start with the official prompt, limits and rules on assistance.\nWhat problem did you face? What did you do and what evidence supports your account?\nWhat do you still need to learn? Which course would help?\nWho would benefit, what would you do and how would you measure the result?\nFlag claims to verify. Use your own voice and follow the provider's rules.\n",
+    "05-Applications/Template/05-Interview/Practice.txt": "Practise one question at a time using verified examples\n\n1. Why this programme and why now?\n2. What decision was yours and what did your teammates contribute?\n3. What would you change if your first approach failed?\n4. Who would benefit, and how would you test that claim?\n\nAfter each answer, note one strength, one claim that needs evidence and one follow-up question. Record only with permission.\n"
+  }
+}

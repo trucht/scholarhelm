@@ -1,0 +1,25 @@
+{
+  "slides": {
+    "title": "Hồ sơ học bổng",
+    "prev": "Trước",
+    "next": "Sau",
+    "print": "In / PDF",
+    "missing": "Chưa có dữ liệu",
+    "labels": [
+      "Mục tiêu học tập",
+      "Điểm mạnh có minh chứng",
+      "Cơ hội phù hợp",
+      "Kinh phí còn thiếu",
+      "Điều cần xác minh",
+      "Việc cần làm trước"
+    ]
+  },
+  "workspace": {
+    "00-START.txt": "ScholarHelm    /    Hồ sơ riêng tư\n\n1. Đặt bản sao hồ sơ vào 01-Scans. Để riêng các lần scan khác nhau. Giữ nguyên bản gốc.\n2. Chỉ lưu giấy tờ cần thiết. Phân biệt bản dịch, chứng thực, xác nhận việc làm và thư giới thiệu trong 02-Documents. Tôn trọng yêu cầu gửi thư riêng của người giới thiệu.\n3. Để CV gốc trong 03-CV/Originals. Mỗi lần sửa tạo phiên bản mới. Ghi minh chứng vào 04-Evidence.\n4. Sao chép 05-Applications/Template thành một bản riêng theo quỹ và kỳ. Lưu thể lệ, kế hoạch, CV đúng mẫu, bài luận, kịch bản luyện tập, bản chốt, biên nhận và kết quả vào đúng mục. Chỉ đánh dấu đã nộp khi có xác nhận.\n5. Đặt slide cá nhân ở 06-Slides. Không gửi cả thư mục cho hội đồng. Không đưa lên kho mã công khai. Thư mục và ZIP không mã hóa. Chỉ lưu trên thiết bị và vùng lưu trữ tin cậy.\n",
+    "03-CV/Review/Checklist.txt": "Kiểm CV trước khi nộp\n\n[ ] Đúng quy định quỹ về biểu mẫu, ngôn ngữ và số trang.\n[ ] Tên bằng, thời gian, vai trò và phạm vi trách nhiệm khớp chứng từ.\n[ ] Mỗi thành tích cho biết việc mình làm và bằng chứng kết quả.\n[ ] Phân biệt thành tích cá nhân, kết quả nhóm và kế hoạch tương lai.\n[ ] Có câu trả lời cho câu hỏi người chấm dễ nghi ngờ nhất.\n[ ] Đã bỏ ghi chú nháp, dữ liệu nội bộ và mọi con số chưa có nguồn.\n",
+    "04-Evidence/Stories.txt": "Mỗi ví dụ dùng một bản riêng\n\nTiêu chí công bố\nBối cảnh và khó khăn\nQuyết định của tôi và lựa chọn khác\nNgười cùng thực hiện\nKết quả đã quan sát và giới hạn\nMinh chứng hoặc người có thể xác nhận\nĐiều sẽ làm khác đi\n",
+    "05-Applications/Template/02-Plan/Plan.txt": "Quỹ, mã chương trình và kỳ\nTrang chính thức và ngày đối chiếu\nĐiều kiện bắt buộc còn thiếu\nHạn sớm nhất, giờ và múi giờ\nChi phí chưa được đảm bảo\nViệc đầu tiên hôm nay\n\nMỗi bước ghi người làm, phần phụ thuộc, ngày dự kiến, hạn chính thức và bằng chứng hoàn tất.\nTheo dõi riêng đề cử, tuyển sinh, học bổng, thư giới thiệu, phí và chấp nhận đề nghị nếu có.\n",
+    "05-Applications/Template/04-Essays/Outline.txt": "Chép câu hỏi chính thức, giới hạn và quy định hỗ trợ của quỹ vào đây trước khi viết.\nNêu một vấn đề bạn trực tiếp gặp. Bạn đã làm gì và bằng chứng là gì?\nBạn còn thiếu kiến thức nào? Học phần nào thực sự giúp bạn?\nSau khi học bạn muốn giúp ai, bằng việc gì và đo kết quả ra sao?\nĐánh dấu từng câu cần kiểm chứng. Dùng giọng của bạn và tuân thủ quy định của quỹ.\n",
+    "05-Applications/Template/05-Interview/Practice.txt": "Luyện từng câu bằng ví dụ đã được kiểm chứng\n\n1. Why this programme and why now?\n2. What decision was yours and what did your teammates contribute?\n3. What would you change if your first approach failed?\n4. Who would benefit, and how would you test that claim?\n\nSau mỗi câu ghi một điểm mạnh, một khẳng định cần bằng chứng và một câu hỏi truy vấn. Ghi âm chỉ khi được phép.\n"
+  }
+}

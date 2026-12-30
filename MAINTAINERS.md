@@ -51,3 +51,10 @@ The [demo check](.github/workflows/worksheet.yml) captures the scripted conversa
 Match the issuer, award, programme code, applicant route and cycle. Prefer a dated correction from the authority responsible for that stage. Preserve independent nomination deadlines. If sources conflict, note the unresolved point and earliest plausible deadline. Post the verified result with a public link and check date. Add a durable discovery link or regression case where useful, then close with the resolution.
 
 [Issue form configuration](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository) · [Pull request templates](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository)
+
+## Publish a stable version
+
+1. Update the version in plugin.json, SKILL.md and ScholarHelm.txt. Add a dated or versioned entry at the top of CHANGELOG.md and review the public package allowlist.
+2. Run `python3 -B tools/build.py`. Commit version.json, both ZIPs and the generated plugins/scholarhelm folder with the sources. Never edit generated copies directly.
+3. Review the changes and require the quality check before merge. Marketplace clients follow main independently of the release job. A failed release does not stop them from fetching main.
+4. A version.json push on main runs the release workflow. It verifies checksums and publishes the tested commit as vX.Y.Z. If publication is interrupted, inspect the tag and draft before retrying. Never overwrite published assets. For rollback, publish the previous code under a higher patch version and document the reason.
