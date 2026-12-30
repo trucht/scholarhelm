@@ -1,5 +1,15 @@
 # Verify a recommendation before delivery
 
+## Before the first shortlist
+
+Check local-language originals. For TaiwanICDF read 碩士 at https://www.icdf.org.tw/wSite/ct?ctNode=31280&mp=2&xItem=5166 even if the PDF omits rates. For AIT compare the King's rows at https://ait.ac.th/admissions/ and https://ait.ac.th/apply-online/ with the dated call. Distinguish undated tables.
+
+Open the sponsor benefits page, guide, annexes and corrections for this level. Search rate tables even if the call omits the amount. Cite currency, cash frequency, funded period and duration limits. If unresolved, report what was checked and what is missing. Never borrow another degree's rate.
+
+Read all applicable rows and footnotes on general admissions, portal, programme and award pages. Group by intake, route, award and step. Compare exact times and strict “before” vs inclusive “by” manually. Keep independent application dates separate. For the same cutoff, show every contradictory date with its link unless an explicit correction controls. Use the earliest as a planning target only. Give a contact for confirmation. Missing pages cannot establish agreement.
+
+With Python run `python3 scripts/guard.py --evidence FILE.json` per programme, intake, award and route on a temporary public-facts object. Use `sources` mapping benefits, guide, admissions, portal, programme and award to checked URLs (null if unchecked), `amount` as a numeric rate in descriptive text, `amount_source` as its URL and `deadlines` as a list of objects with step, date (YYYY-MM-DD) and source URL. Use one canonical step label per cutoff. Exit 2 requires further checking or explicit uncertainty. This checks record completeness and date disagreements only. It cannot read pages, validate rates or resolve time differences.
+
 ## Required for every recommendation
 
 For every scholarship recommendation, even in shortlists, alerts and HTML, show each award separately: official name, funding amount (currency, basis and duration), coverage, out-of-pocket costs and deadline. Mark unknowns explicitly. Never assume zero.

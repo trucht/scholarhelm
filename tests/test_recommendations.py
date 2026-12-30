@@ -42,3 +42,36 @@ class AwardDetails(unittest.TestCase):
         for text in texts:
             for term in ('official name','funding amount','coverage','out-of-pocket costs','deadline','Mark unknowns'):
                 self.assertIn(term, text)
+
+class FirstReply(unittest.TestCase):
+    def setUp(self):
+        self.row = dict(sources={k:'https://example.org/'+k for k in
+            'guide benefits admissions programme award portal'.split()},
+            amount='NT$18,000/month',amount_source='https://example.org/benefits',
+            deadlines=[dict(step='award',date='2027-03-31',source='award')])
+
+    def check_row(self):
+        from guard import evidence_check
+        return evidence_check(self.row)
+
+    def test_rate_requires_source(self):
+        self.assertFalse(self.check_row()['missing'])
+        self.row['amount']='monthly allowance'
+        self.assertTrue(self.check_row()['missing'])
+        self.row.update(amount='THB 1.1 million total',amount_source=None)
+        self.assertTrue(self.check_row()['missing'])
+
+    def test_partial_sources(self):
+        del self.row['sources']['admissions']
+        self.assertIn('admissions',self.check_row()['missing'])
+
+    def test_same_cutoff_disagrees(self):
+        self.row['deadlines'].extend([dict(step='Award',date='2027-02-28',source='admissions'),
+                                     dict(step='award',date='2027-03-31',source='portal')])
+        r=self.check_row()
+        self.assertEqual(r['planning_only'],{'award':'2027-02-28'})
+        self.assertEqual(len(r['conflicts']['award']),2)
+
+    def test_separate_applications(self):
+        self.row['deadlines'].append(dict(step='admission',date='2027-03-09',source='portal'))
+        self.assertFalse(self.check_row()['conflicts'])

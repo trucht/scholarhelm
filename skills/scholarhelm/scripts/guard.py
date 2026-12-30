@@ -102,15 +102,50 @@ def recommendations(rows):
     return result
 
 
+def evidence_check(record):
+    """One award, route, intake and programme. No web access."""
+    if not isinstance(record, dict):
+        raise ValueError('Expected an evidence object')
+    sources = record.get('sources')
+    deadlines = record.get('deadlines')
+    if not isinstance(sources, dict) or not isinstance(deadlines, list):
+        raise ValueError('Expected sources and deadlines')
+    def present(value):
+        return isinstance(value, str) and bool(value.strip())
+    roles = ('benefits', 'guide', 'admissions', 'portal', 'programme', 'award')
+    missing = [role for role in roles if not present(sources.get(role))]
+    by_step = {}
+    for item in deadlines:
+        if not isinstance(item, dict) or not all(present(item.get(k)) for k in ('step','date','source')):
+            raise ValueError('Expected a step, date and source')
+        step = item['step'].strip().casefold()
+        by_step.setdefault(step, {}).setdefault(day(item['date']), []).append(item['source'])
+    conflicts = {k:v for k,v in by_step.items() if len(v)>1}
+    amount = record.get('amount')
+    if not present(amount) or not any(c.isdigit() for c in amount) or not present(record.get('amount_source')):
+        missing.append('sourced rate or total')
+    if not by_step:
+        missing.append('deadline')
+    return dict(missing=missing, conflicts=conflicts,
+                planning_only={k:min(v) for k,v in conflicts.items()})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input',type=Path)
     parser.add_argument('--repair',type=Path, help='write a separate new local JSON file')
     parser.add_argument('--recommendations', action='store_true',
                         help='normalise per-award display fields only')
+    parser.add_argument('--evidence',action='store_true',help='flag missing checks and conflicting dates')
     args = parser.parse_args()
     try:
         record = json.loads(args.input.read_text(encoding='utf-8-sig'))
+        if args.evidence:
+            if args.repair or args.recommendations:
+                raise ValueError('Evidence mode is read only')
+            review = evidence_check(record)
+            print(json.dumps(review,indent=2))
+            return 2 if review['missing'] or review['conflicts'] else 0
         if args.recommendations:
             if args.repair:
                 raise ValueError('Cannot repair evidence in display mode')

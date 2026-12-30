@@ -1,5 +1,10 @@
 # ScholarHelm releases
 
+## 0.7.1
+
+- Check benefit schedules for actual amounts on the first recommendation. Compare same-step deadlines across official pages before replying.
+- Add an offline evidence check and regression examples. It cannot verify websites or guarantee model behaviour. Chat guide tested separately from plugin imports.
+
 ## 0.7.0
 
 - Connect to the ScholarHelm marketplace in supported apps for managed updates.
